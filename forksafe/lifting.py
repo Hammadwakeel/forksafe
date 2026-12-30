@@ -183,7 +183,7 @@ def fuse_views(
         rw = np.where(m <= huber_k, 1.0, huber_k / np.maximum(m, 1e-12))
         A = (w * rw)[:, None, None] * Info
         x_new = np.linalg.solve(A.sum(axis=0), np.einsum("kij,kj->i", A, xy))
-        done = np.allclose(x_new, x, atol=1e-5)
+        done = bool(np.max(np.abs(x_new - x)) <= 1e-5 + 1e-8 * np.max(np.abs(x)))
         x = x_new
         if done:
             break
