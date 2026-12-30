@@ -8,7 +8,7 @@ NAME=$(basename "$ONNX" .onnx)
 ENGINE=${ONNX%.onnx}_fp16.engine
 mkdir -p "$OUT"
 if [ ! -s "$ENGINE" ]; then
-  $TRTEXEC --onnx="$ONNX" --fp16 --saveEngine="$ENGINE" --memPoolSize=workspace:2048 \
+  $TRTEXEC --onnx="$ONNX" --fp16 --saveEngine="$ENGINE" --memPoolSize=workspace:${TRT_WS_MB:-2048} \
     --minShapes=images:1x3x${S}x${S},orig_target_sizes:1x2 \
     --optShapes=images:8x3x${S}x${S},orig_target_sizes:8x2 \
     --maxShapes=images:13x3x${S}x${S},orig_target_sizes:13x2 > "$OUT/${NAME}_build.log" 2>&1
