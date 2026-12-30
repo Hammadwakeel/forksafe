@@ -19,11 +19,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
  && rm -rf /var/lib/apt/lists/* \
  && pip uninstall -y ultralytics ultralytics-thop || true
 
-# D-FINE (Apache-2.0) at a pinned commit, plus its runtime dependencies (pinned).
+# D-FINE (Apache-2.0) at a pinned commit, plus its runtime dependencies (pinned). faster-coco-eval 1.6.7:
+# 1.8.x breaks D-FINE's evaluator (AttributeError: COCO has no getAnns) at the first validation.
 ARG DFINE_COMMIT=c09540b2475cc6eff45b1e1322bbb28eea19bb26
 RUN git clone https://github.com/Peterande/D-FINE.git /opt/D-FINE \
  && git -C /opt/D-FINE checkout ${DFINE_COMMIT} \
- && pip install faster-coco-eval==1.8.1 loguru==0.8.0 calflops==0.3.2 pyyaml==6.0.2 orjson==3.13.0 \
+ && pip install faster-coco-eval==1.6.7 loguru==0.8.0 calflops==0.3.2 pyyaml==6.0.2 orjson==3.13.0 \
         pycocotools==2.0.11 onnxslim==0.1.101 onnx==1.17.0 transformers==4.46.3
 # (transformers is imported by calflops, which D-FINE imports for its profiler)
 
