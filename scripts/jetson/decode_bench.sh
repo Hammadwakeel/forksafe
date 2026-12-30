@@ -10,18 +10,20 @@ NAME=forksafe-decode-bench
 sudo docker rm -f "$NAME" >/dev/null 2>&1 || true
 sudo docker run -d --rm --runtime nvidia --name "$NAME" -v "$REPO/data:/data:ro" -v "$REPO/scripts:/bench:ro" \
     "$IMAGE" sleep infinity >/dev/null
-trap 'sudo docker rm -f "$NAME" >/dev/null 2>&1 || true; pkill -f "tegrastats --interval 500" || true' EXIT
+trap 'sudo docker rm -f "$NAME" >/dev/null 2>&1 || true' EXIT
 for cfg in "max:0:" "realtime:1:" "max_vic960:0:960x544"; do
   IFS=: read -r MODE SYNC VIC <<< "$cfg"
   for N in $(seq 1 13); do
     TLOG="$OUT/tegrastats_${MODE}_${N}.log"
     rm -f "$TLOG"
-    tegrastats --interval 500 --logfile "$TLOG" &
+    # root tegrastats is needed for the NVDEC / VIC / EMC fields
+    sudo tegrastats --interval 500 --logfile "$TLOG" &
     TP=$!
     sudo docker exec "$NAME" python3 /bench/jetson/decode_bench.py --streams "$N" --sync "$SYNC" \
         --seconds "$SECS" --warmup "$WARM" ${VIC:+--vic $VIC} 2>/dev/null | grep '^{' \
         | sed "s/^{/{\"mode\": \"$MODE\", /" >> "$OUT/decode_bench.jsonl"
-    kill $TP; wait $TP 2>/dev/null || true
+    sudo kill $TP 2>/dev/null || true; wait $TP 2>/dev/null || true
+    sudo chown "$(id -u):$(id -g)" "$TLOG"
     tail -1 "$OUT/decode_bench.jsonl"
     sleep 3
   done
