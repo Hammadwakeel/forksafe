@@ -6,5 +6,7 @@ M=$1; S=$2; E=$3; B=$4; shift 4
 cd /workspace/forksafe
 CFG=runs/configs/forksafe_dfine_${M}_${S}.yml
 python3 scripts/detector/make_train_config.py --model "$M" --size "$S" --epochs "$E" --batch "$B" -o "$CFG"
+INIT=models/dfine_${M}_coco_init4_${S}.pth
+[ -s "$INIT" ] || python3 scripts/detector/make_init_ckpt.py -c "$CFG" -r models/dfine_${M}_coco.pth -o "$INIT"
 cd /opt/D-FINE
-exec python3 train.py -c /workspace/forksafe/$CFG --use-amp --seed=0 -t /workspace/forksafe/models/dfine_${M}_coco.pth "$@"
+exec python3 train.py -c /workspace/forksafe/$CFG --use-amp --seed=0 -t /workspace/forksafe/$INIT "$@"
