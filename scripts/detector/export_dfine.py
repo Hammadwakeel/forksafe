@@ -34,7 +34,23 @@ def main() -> None:
         cfg.yaml_cfg["HGNetv2"]["pretrained"] = False
     ckpt = torch.load(args.weights, map_location="cpu")
     state = ckpt["ema"]["module"] if "ema" in ckpt else ckpt["model"]
-    cfg.model.load_state_dict(state)
+    # anchors / valid_mask are buffers generated from eval_spatial_size: keep the model's own at other sizes
+    own = cfg.model.state_dict()
+    state = {
+        k: v
+        for k, v in state.items()
+        if not (
+            k in own
+            and own[k].shape != v.shape
+            and "anchors" in k
+            or k in own
+            and own[k].shape != v.shape
+            and "valid_mask" in k
+        )
+    }
+    missing, unexpected = cfg.model.load_state_dict(state, strict=False)
+    assert all("anchors" in k or "valid_mask" in k for k in missing), missing
+    assert not unexpected, unexpected
 
     class Deploy(nn.Module):
         def __init__(self) -> None:
@@ -46,8 +62,9 @@ def main() -> None:
             return self.post(self.model(images), orig_target_sizes)
 
     m = Deploy().eval()
-    x = torch.rand(1, 3, args.size, args.size)
-    sz = torch.tensor([[1920, 1080]])
+    # trace with batch > 1 so no batch-1 shape is baked into the graph (dynamic batch in TensorRT)
+    x = torch.rand(4, 3, args.size, args.size)
+    sz = torch.tensor([[1920, 1080]] * 4)
     with torch.no_grad():
         m(x, sz)
         torch.onnx.export(

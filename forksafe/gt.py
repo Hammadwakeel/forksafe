@@ -25,9 +25,10 @@ import orjson
 
 _FRAME_LINE = re.compile(rb'^"\d+"\s*:\s*\[.*\],?$')
 
-# GT object classes across the SmartSpaces warehouse scenes used here. The detector is trained on the first
-# four (DET_CLASSES); FourierGR1T2 (humanoid robot, Warehouse_016 only) is a GT-only class.
-CLASSES: Tuple[str, ...] = ("Person", "Forklift", "Transporter", "NovaCarter", "FourierGR1T2")
+# GT object classes across the SmartSpaces warehouse scenes used here (append-only: ids are stored in caches).
+# The detector is trained on the first four (DET_CLASSES); FourierGR1T2 (humanoid robot, 2025 Warehouse_016)
+# and PalletTruck (MTMC_Tracking_2026 scenes) are GT-only classes in phase 1.
+CLASSES: Tuple[str, ...] = ("Person", "Forklift", "Transporter", "NovaCarter", "FourierGR1T2", "PalletTruck")
 DET_CLASSES: Tuple[str, ...] = CLASSES[:4]
 CLASS_ID: Dict[str, int] = {c: i for i, c in enumerate(CLASSES)}
 CACHE_VERSION = 1  # class ids are append-only, so v1 caches stay valid

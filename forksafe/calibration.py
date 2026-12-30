@@ -11,6 +11,7 @@ World frame: metres, z up, floor at z = 0. Each sensor provides
 from __future__ import annotations
 
 import json
+import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Tuple
@@ -18,6 +19,7 @@ from typing import Dict, Tuple
 import numpy as np
 
 ArrayF = np.ndarray
+log = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -108,11 +110,18 @@ def _attr(sensor: dict, name: str, default: str) -> str:
     return default
 
 
-def load_calibration(path: str | Path) -> Dict[str, Camera]:
-    """Load ``calibration.json``; returns {camera_id: Camera} in file order."""
+def load_calibration(path: str | Path, strict: bool = False) -> Dict[str, Camera]:
+    """Load ``calibration.json``; returns {camera_id: Camera} in file order.
+
+    Geometry is always built from ``intrinsicMatrix`` and ``extrinsicMatrix``. In the 2025 scenes the file's
+    ``cameraMatrix`` equals K [R|t]; in the MTMC_Tracking_2026 scenes it does not (see ``eval_geometry``
+    projection checks): on the 2026_Warehouse_020 development scene K [R|t] matches the GT 2D boxes slightly
+    better (person top-edge |dv| p50 1.1 px vs 1.9 px with the file matrix). ``strict`` raises instead.
+    """
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     cams: Dict[str, Camera] = {}
+    mismatched = []
     for s in data["sensors"]:
         if s.get("type", "camera") != "camera":
             continue
@@ -129,6 +138,10 @@ def load_calibration(path: str | Path) -> Dict[str, Camera]:
         if "cameraMatrix" in s:
             P_file = np.asarray(s["cameraMatrix"], dtype=np.float64)
             if not np.allclose(P_file, cam.P, rtol=1e-6, atol=1e-6 * np.abs(P_file).max()):
-                raise ValueError(f"{cam.id}: cameraMatrix != K [R|t] (calibration file inconsistent)")
+                if strict:
+                    raise ValueError(f"{cam.id}: cameraMatrix != K [R|t] (calibration file inconsistent)")
+                mismatched.append(cam.id)
         cams[cam.id] = cam
+    if mismatched:
+        log.warning("cameraMatrix != K [R|t] for %d cameras; using K [R|t]: %s", len(mismatched), mismatched)
     return cams
