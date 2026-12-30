@@ -25,9 +25,12 @@ import orjson
 
 _FRAME_LINE = re.compile(rb'^"\d+"\s*:\s*\[.*\],?$')
 
-CLASSES: Tuple[str, ...] = ("Person", "Forklift", "Transporter", "NovaCarter")
+# GT object classes across the SmartSpaces warehouse scenes used here. The detector is trained on the first
+# four (DET_CLASSES); FourierGR1T2 (humanoid robot, Warehouse_016 only) is a GT-only class.
+CLASSES: Tuple[str, ...] = ("Person", "Forklift", "Transporter", "NovaCarter", "FourierGR1T2")
+DET_CLASSES: Tuple[str, ...] = CLASSES[:4]
 CLASS_ID: Dict[str, int] = {c: i for i, c in enumerate(CLASSES)}
-CACHE_VERSION = 1
+CACHE_VERSION = 1  # class ids are append-only, so v1 caches stay valid
 
 
 def _iter_frames(path: Path) -> Iterator[Tuple[int, list]]:
@@ -68,6 +71,8 @@ def build_gt_cache(json_path: str | Path, cache_path: str | Path, cameras: Optio
         for o in objs:
             frame.append(fi)
             oid.append(int(o["object id"]))
+            if o["object type"] not in CLASS_ID:
+                raise ValueError(f"unknown object type {o['object type']!r} (add it to gt.CLASSES)")
             cls.append(CLASS_ID[o["object type"]])
             loc.append(o["3d location"])
             scale.append(o["3d bounding box scale"])

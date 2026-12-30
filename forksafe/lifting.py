@@ -44,6 +44,7 @@ DEFAULT_PRIORS: Dict[int, ClassPrior] = {
     1: ClassPrior(height=2.15, radius=0.6, use_top=True),  # Forklift
     2: ClassPrior(height=0.20, radius=0.5, use_top=True),  # Transporter
     3: ClassPrior(height=0.48, radius=0.3, use_top=True),  # NovaCarter
+    4: ClassPrior(height=1.75, radius=0.0, use_top=False),  # FourierGR1T2 humanoid: lifted like a person
 }
 
 METHODS = ("homography", "height_prior")
@@ -66,6 +67,7 @@ DEFAULT_FUSION: Dict[int, FusionParams] = {
     1: FusionParams(0.15, 1.0),  # Forklift
     2: FusionParams(0.30, 1.0),  # Transporter
     3: FusionParams(0.05, 4.0),  # NovaCarter
+    4: FusionParams(0.05, 1.0),  # FourierGR1T2: person parameters (no humanoid in the training scene)
 }
 
 

@@ -201,5 +201,5 @@ def select_fusion_params(
         total = sum(v[0] for v in per_class.values())
         if total < best_total:
             best_total = total
-            best = (pf, {c: v[1] for c, v in per_class.items()})
+            best = (pf, {c: per_class[c][1] if c in per_class else DEFAULT_FUSION[c] for c in DEFAULT_FUSION})
     return best[0], best[1], rows

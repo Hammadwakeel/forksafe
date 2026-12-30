@@ -4,7 +4,7 @@ Stage 1 (``build_coco_sets``, needs only the GT): COCO-format JSONs per split an
 Stage 2 (``extract_frames``, needs the videos): JPEG frames referenced by those JSONs.
 
 Images live in ``<out>/images/<camera>/<frame:05d>.jpg``; one image is shared by every JSON that uses it.
-Category ids are 0..3 in ``gt.CLASSES`` order (Person, Forklift, Transporter, NovaCarter).
+Category ids are 0..3 in ``gt.DET_CLASSES`` order (Person, Forklift, Transporter, NovaCarter).
 Boxes smaller than ``min_h`` x ``min_w`` px are kept with ``iscrowd = 1``: DETR-style loaders drop them from
 training and pycocotools treats them as ignore regions (neither TP nor FN, detections on them not FP).
 """
@@ -18,7 +18,7 @@ from typing import Dict, Iterable, List, Mapping, Sequence, Tuple
 
 import numpy as np
 
-from .gt import CLASSES, GroundTruth
+from .gt import DET_CLASSES, GroundTruth
 from .splits import HOLDOUT_CAMERAS, SPLITS, TRAIN_CAMERAS
 
 
@@ -63,7 +63,7 @@ def build_coco(
             for k in range(s, e):
                 x1, y1, x2, y2 = (float(v) for v in xyxy[k])
                 w, h = x2 - x1, y2 - y1
-                if w <= 0 or h <= 0:
+                if w <= 0 or h <= 0 or int(cls[k]) >= len(DET_CLASSES):
                     continue
                 anns.append(
                     {
@@ -85,7 +85,7 @@ def build_coco(
         },
         "images": images,
         "annotations": anns,
-        "categories": [{"id": i, "name": c} for i, c in enumerate(CLASSES)],
+        "categories": [{"id": i, "name": c} for i, c in enumerate(DET_CLASSES)],
     }
 
 
@@ -110,13 +110,13 @@ def build_coco_sets(
         coco = build_coco(gt, SPLITS[split], steps[split], cams, min_h=min_h, min_w=min_w)
         with open(out_dir / f"{name}.json", "w", encoding="utf-8") as f:
             json.dump(coco, f)
-        per_cls = {c: 0 for c in CLASSES}
+        per_cls = {c: 0 for c in DET_CLASSES}
         ign = 0
         for a in coco["annotations"]:
             if a["iscrowd"]:
                 ign += 1
             else:
-                per_cls[CLASSES[a["category_id"]]] += 1
+                per_cls[DET_CLASSES[a["category_id"]]] += 1
         summary[name] = {
             "split": split,
             "frames": list(SPLITS[split]),
