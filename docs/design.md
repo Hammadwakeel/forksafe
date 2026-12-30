@@ -137,8 +137,23 @@ location, 3D box size and yaw, global object id and visible 2D box per camera
   the exclusion are both reported.
 - The system raises an alert from its own tracks with the same rule plus k-of-n hysteresis
   (k, n chosen on the validation segment) and velocity estimated over 0.5 s.
+- System alert definition (fixed 2026-12-30, before any system safety result): the rule is evaluated on
+  confirmed BEV tracks at the tracker rate (10 FPS): person tracks vs Forklift tracks; vehicle footprint =
+  mean GT (sx, sy) of the class on the development scene; vehicle heading = direction of its 0.5 s causal
+  velocity when faster than 0.3 m/s, otherwise the last such heading (0 before the first); velocities are
+  0.5 s causal differences of track positions; the occupant rule is applied to track pairs as to GT pairs.
+  A pair is *alerting* at step t when at least k of its last n steps are conflict steps; each maximal run of
+  alerting steps is one alert.
+- Event matching (fixed 2026-12-30, before any system safety result): at every evaluated frame, tracks are
+  assigned to GT objects of the same class by Hungarian matching on floor distance with a 1 m gate (as in
+  CLEAR). An alert matches a GT event when, at some alerting frame f in [start - 2 s, end + 1 s] of the GT
+  event, its person and vehicle tracks are assigned to that event's person and vehicle. A GT event is
+  detected if at least one alert matches it; an alert that matches no GT event is a false alarm. Lead time
+  = closest-approach frame minus the first matching alerting frame, in seconds (negative = late); the
+  fraction of events detected before their closest approach is reported with it. Recall = detected /
+  GT events, precision = alerts matching a GT event / all alerts.
 - Metrics: event-level precision, recall and F1, alert lead time (seconds before the closest
-  approach), false alarms per camera-hour.
+  approach), false alarms per camera-hour (false alarms / (cameras x recording hours)).
 - Ablation: pixel-space zone rule (typical baseline) vs world-distance rule vs world + TTC vs
   world + TTC + hysteresis.
 
