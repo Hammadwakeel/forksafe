@@ -52,6 +52,30 @@ def gt_box_detections(
         yield f, out
 
 
+def file_detections(
+    path,
+    cameras: Sequence[str],
+    frames: np.ndarray,
+    min_score: float = 0.1,
+    classes: Sequence[int] = DET_CLASS_IDS,
+) -> Iterator[Tuple[int, List[Optional[Detections]]]]:
+    """Per frame: detector output saved by ``scripts/detector/detect_video.py`` (aligned with ``cameras``)."""
+    z = np.load(path)
+    names = [str(c) for c in z["cameras"]]
+    cam_of = np.array([cameras.index(n) if n in cameras else -1 for n in names])[z["camera"]]
+    m = (z["score"] >= min_score) & np.isin(z["label"], list(classes)) & (cam_of >= 0) & np.isin(z["frame"], frames)
+    fr, cam, lab, sc, box = z["frame"][m], cam_of[m], z["label"][m], z["score"][m], z["xyxy"][m].astype(np.float64)
+    order = np.lexsort((cam, fr))
+    fr, cam, lab, sc, box = fr[order], cam[order], lab[order], sc[order], box[order]
+    for f in frames.tolist():
+        lo, hi = np.searchsorted(fr, f), np.searchsorted(fr, f, side="right")
+        out: List[Optional[Detections]] = [None] * len(cameras)
+        for c in np.unique(cam[lo:hi]).tolist():
+            r = np.arange(lo, hi)[cam[lo:hi] == c]
+            out[c] = Detections(xyxy=box[r], cls=lab[r].astype(np.int64), score=sc[r].astype(np.float64))
+        yield f, out
+
+
 @dataclass
 class PipelineConfig:
     assoc: AssocParams = field(default_factory=AssocParams)
