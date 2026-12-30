@@ -1,0 +1,171 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v8602] # /usr/src/tensorrt/bin/trtexec --onnx=models/dfine_s_coco_800.onnx --fp16 --saveEngine=models/dfine_s_coco_800_fp16.engine --memPoolSize=workspace:2048 --minShapes=images:1x3x800x800,orig_target_sizes:1x2 --optShapes=images:8x3x800x800,orig_target_sizes:8x2 --maxShapes=images:13x3x800x800,orig_target_sizes:13x2
+[12/30/2026-10:53:00] [I] === Model Options ===
+[12/30/2026-10:53:00] [I] Format: ONNX
+[12/30/2026-10:53:00] [I] Model: models/dfine_s_coco_800.onnx
+[12/30/2026-10:53:00] [I] Output:
+[12/30/2026-10:53:00] [I] === Build Options ===
+[12/30/2026-10:53:00] [I] Max batch: explicit batch
+[12/30/2026-10:53:00] [I] Memory Pools: workspace: 2048 MiB, dlaSRAM: default, dlaLocalDRAM: default, dlaGlobalDRAM: default
+[12/30/2026-10:53:00] [I] minTiming: 1
+[12/30/2026-10:53:00] [I] avgTiming: 8
+[12/30/2026-10:53:00] [I] Precision: FP32+FP16
+[12/30/2026-10:53:00] [I] LayerPrecisions: 
+[12/30/2026-10:53:00] [I] Layer Device Types: 
+[12/30/2026-10:53:00] [I] Calibration: 
+[12/30/2026-10:53:00] [I] Refit: Disabled
+[12/30/2026-10:53:00] [I] Version Compatible: Disabled
+[12/30/2026-10:53:00] [I] ONNX Native InstanceNorm: Disabled
+[12/30/2026-10:53:00] [I] TensorRT runtime: full
+[12/30/2026-10:53:00] [I] Lean DLL Path: 
+[12/30/2026-10:53:00] [I] Tempfile Controls: { in_memory: allow, temporary: allow }
+[12/30/2026-10:53:00] [I] Exclude Lean Runtime: Disabled
+[12/30/2026-10:53:00] [I] Sparsity: Disabled
+[12/30/2026-10:53:00] [I] Safe mode: Disabled
+[12/30/2026-10:53:00] [I] Build DLA standalone loadable: Disabled
+[12/30/2026-10:53:00] [I] Allow GPU fallback for DLA: Disabled
+[12/30/2026-10:53:00] [I] DirectIO mode: Disabled
+[12/30/2026-10:53:00] [I] Restricted mode: Disabled
+[12/30/2026-10:53:00] [I] Skip inference: Disabled
+[12/30/2026-10:53:00] [I] Save engine: models/dfine_s_coco_800_fp16.engine
+[12/30/2026-10:53:00] [I] Load engine: 
+[12/30/2026-10:53:00] [I] Profiling verbosity: 0
+[12/30/2026-10:53:00] [I] Tactic sources: Using default tactic sources
+[12/30/2026-10:53:00] [I] timingCacheMode: local
+[12/30/2026-10:53:00] [I] timingCacheFile: 
+[12/30/2026-10:53:00] [I] Heuristic: Disabled
+[12/30/2026-10:53:00] [I] Preview Features: Use default preview flags.
+[12/30/2026-10:53:00] [I] MaxAuxStreams: -1
+[12/30/2026-10:53:00] [I] BuilderOptimizationLevel: -1
+[12/30/2026-10:53:00] [I] Input(s)s format: fp32:CHW
+[12/30/2026-10:53:00] [I] Output(s)s format: fp32:CHW
+[12/30/2026-10:53:00] [I] Input build shape: images=1x3x800x800+8x3x800x800+13x3x800x800
+[12/30/2026-10:53:00] [I] Input build shape: orig_target_sizes=1x2+8x2+13x2
+[12/30/2026-10:53:00] [I] Input calibration shapes: model
+[12/30/2026-10:53:00] [I] === System Options ===
+[12/30/2026-10:53:00] [I] Device: 0
+[12/30/2026-10:53:00] [I] DLACore: 
+[12/30/2026-10:53:00] [I] Plugins:
+[12/30/2026-10:53:00] [I] setPluginsToSerialize:
+[12/30/2026-10:53:00] [I] dynamicPlugins:
+[12/30/2026-10:53:00] [I] ignoreParsedPluginLibs: 0
+[12/30/2026-10:53:00] [I] 
+[12/30/2026-10:53:00] [I] === Inference Options ===
+[12/30/2026-10:53:00] [I] Batch: Explicit
+[12/30/2026-10:53:00] [I] Input inference shape: orig_target_sizes=8x2
+[12/30/2026-10:53:00] [I] Input inference shape: images=8x3x800x800
+[12/30/2026-10:53:00] [I] Iterations: 10
+[12/30/2026-10:53:00] [I] Duration: 3s (+ 200ms warm up)
+[12/30/2026-10:53:00] [I] Sleep time: 0ms
+[12/30/2026-10:53:00] [I] Idle time: 0ms
+[12/30/2026-10:53:00] [I] Inference Streams: 1
+[12/30/2026-10:53:00] [I] ExposeDMA: Disabled
+[12/30/2026-10:53:00] [I] Data transfers: Enabled
+[12/30/2026-10:53:00] [I] Spin-wait: Disabled
+[12/30/2026-10:53:00] [I] Multithreading: Disabled
+[12/30/2026-10:53:00] [I] CUDA Graph: Disabled
+[12/30/2026-10:53:00] [I] Separate profiling: Disabled
+[12/30/2026-10:53:00] [I] Time Deserialize: Disabled
+[12/30/2026-10:53:00] [I] Time Refit: Disabled
+[12/30/2026-10:53:00] [I] NVTX verbosity: 0
+[12/30/2026-10:53:00] [I] Persistent Cache Ratio: 0
+[12/30/2026-10:53:00] [I] Inputs:
+[12/30/2026-10:53:00] [I] === Reporting Options ===
+[12/30/2026-10:53:00] [I] Verbose: Disabled
+[12/30/2026-10:53:00] [I] Averages: 10 inferences
+[12/30/2026-10:53:00] [I] Percentiles: 90,95,99
+[12/30/2026-10:53:00] [I] Dump refittable layers:Disabled
+[12/30/2026-10:53:00] [I] Dump output: Disabled
+[12/30/2026-10:53:00] [I] Profile: Disabled
+[12/30/2026-10:53:00] [I] Export timing to JSON file: 
+[12/30/2026-10:53:00] [I] Export output to JSON file: 
+[12/30/2026-10:53:00] [I] Export profile to JSON file: 
+[12/30/2026-10:53:00] [I] 
+[12/30/2026-10:53:00] [I] === Device Information ===
+[12/30/2026-10:53:00] [I] Selected Device: Orin
+[12/30/2026-10:53:00] [I] Compute Capability: 8.7
+[12/30/2026-10:53:00] [I] SMs: 8
+[12/30/2026-10:53:00] [I] Device Global Memory: 7620 MiB
+[12/30/2026-10:53:00] [I] Shared Memory per SM: 164 KiB
+[12/30/2026-10:53:00] [I] Memory Bus Width: 128 bits (ECC disabled)
+[12/30/2026-10:53:00] [I] Application Compute Clock Rate: 1.02 GHz
+[12/30/2026-10:53:00] [I] Application Memory Clock Rate: 1.02 GHz
+[12/30/2026-10:53:00] [I] 
+[12/30/2026-10:53:00] [I] Note: The application clock rates do not reflect the actual clock rates that the GPU is currently running at.
+[12/30/2026-10:53:00] [I] 
+[12/30/2026-10:53:00] [I] TensorRT version: 8.6.2
+[12/30/2026-10:53:00] [I] Loading standard plugins
+[12/30/2026-10:53:01] [I] [TRT] [MemUsageChange] Init CUDA: CPU +2, GPU +0, now: CPU 33, GPU 2738 (MiB)
+[12/30/2026-10:53:09] [I] [TRT] [MemUsageChange] Init builder kernel library: CPU +1154, GPU +1148, now: CPU 1223, GPU 3926 (MiB)
+[12/30/2026-10:53:09] [I] Start parsing network model.
+[12/30/2026-10:53:09] [I] [TRT] ----------------------------------------------------------------
+[12/30/2026-10:53:09] [I] [TRT] Input filename:   models/dfine_s_coco_800.onnx
+[12/30/2026-10:53:09] [I] [TRT] ONNX IR version:  0.0.8
+[12/30/2026-10:53:09] [I] [TRT] Opset version:    17
+[12/30/2026-10:53:09] [I] [TRT] Producer name:    pytorch
+[12/30/2026-10:53:09] [I] [TRT] Producer version: 2.3.0
+[12/30/2026-10:53:09] [I] [TRT] Domain:           
+[12/30/2026-10:53:09] [I] [TRT] Model version:    0
+[12/30/2026-10:53:09] [I] [TRT] Doc string:       
+[12/30/2026-10:53:09] [I] [TRT] ----------------------------------------------------------------
+[12/30/2026-10:53:09] [W] [TRT] onnx2trt_utils.cpp:372: Your ONNX model has been generated with INT64 weights, while TensorRT does not natively support INT64. Attempting to cast down to INT32.
+[12/30/2026-10:53:09] [W] [TRT] onnx2trt_utils.cpp:400: One or more weights outside the range of INT32 was clamped
+[12/30/2026-10:53:09] [I] Finished parsing network model. Parse time: 0.213526
+[12/30/2026-10:53:09] [W] [TRT] DLA requests all profiles have same min, max, and opt value. All dla layers are falling back to GPU
+[12/30/2026-10:53:10] [I] [TRT] Graph optimization time: 0.236596 seconds.
+[12/30/2026-10:53:10] [I] [TRT] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[12/30/2026-11:42:34] [I] [TRT] Detected 2 inputs and 3 output network tensors.
+[12/30/2026-11:42:36] [I] [TRT] Total Host Persistent Memory: 505168
+[12/30/2026-11:42:36] [I] [TRT] Total Device Persistent Memory: 4096
+[12/30/2026-11:42:36] [I] [TRT] Total Scratch Memory: 262080000
+[12/30/2026-11:42:36] [I] [TRT] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 11 MiB, GPU 1273 MiB
+[12/30/2026-11:42:36] [I] [TRT] [BlockAssignment] Started assigning block shifts. This will take 165 steps to complete.
+[12/30/2026-11:42:36] [I] [TRT] [BlockAssignment] Algorithm ShiftNTopDown took 26.6429ms to assign 15 blocks to 165 nodes requiring 582162432 bytes.
+[12/30/2026-11:42:36] [I] [TRT] Total Activation Memory: 582162432
+[12/30/2026-11:42:37] [W] [TRT] TensorRT encountered issues when converting weights between types and that could affect accuracy.
+[12/30/2026-11:42:37] [W] [TRT] If this is not the desired behavior, please modify the weights or retrain with regularization to adjust the magnitude of the weights.
+[12/30/2026-11:42:37] [W] [TRT] Check verbose logs for the list of affected weights.
+[12/30/2026-11:42:37] [W] [TRT] - 1 weights are affected by this issue: Detected FP32 infinity values and converted them to corresponding FP16 infinity.
+[12/30/2026-11:42:37] [W] [TRT] - 144 weights are affected by this issue: Detected subnormal FP16 values.
+[12/30/2026-11:42:37] [W] [TRT] - 8 weights are affected by this issue: Detected values less than smallest positive FP16 subnormal value and converted them to the FP16 minimum subnormalized value.
+[12/30/2026-11:42:37] [W] [TRT] - 2 weights are affected by this issue: Detected finite FP32 values which would overflow in FP16 and converted them to the closest finite FP16 value.
+[12/30/2026-11:42:37] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in building engine: CPU +9, GPU +32, now: CPU 9, GPU 32 (MiB)
+[12/30/2026-11:42:37] [I] Engine built in 2976.11 sec.
+[12/30/2026-11:42:37] [I] [TRT] Loaded engine size: 29 MiB
+[12/30/2026-11:42:38] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in engine deserialization: CPU +0, GPU +20, now: CPU 0, GPU 20 (MiB)
+[12/30/2026-11:42:38] [I] Engine deserialized in 0.0925783 sec.
+[12/30/2026-11:42:38] [I] [TRT] [MS] Running engine with multi stream info
+[12/30/2026-11:42:38] [I] [TRT] [MS] Number of aux streams is 2
+[12/30/2026-11:42:38] [I] [TRT] [MS] Number of total worker streams is 3
+[12/30/2026-11:42:38] [I] [TRT] [MS] The main stream provided by execute/enqueue calls is the first worker stream
+[12/30/2026-11:42:38] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +555, now: CPU 0, GPU 575 (MiB)
+[12/30/2026-11:42:38] [I] Setting persistentCacheLimit to 0 bytes.
+[12/30/2026-11:42:38] [I] Using random values for input images
+[12/30/2026-11:42:38] [I] Input binding for images with dimensions 8x3x800x800 is created.
+[12/30/2026-11:42:38] [I] Using random values for input orig_target_sizes
+[12/30/2026-11:42:38] [I] Input binding for orig_target_sizes with dimensions 8x2 is created.
+[12/30/2026-11:42:38] [I] Output binding for scores with dimensions 8x300 is created.
+[12/30/2026-11:42:38] [I] Output binding for labels with dimensions 8x300 is created.
+[12/30/2026-11:42:38] [I] Output binding for boxes with dimensions 8x300x4 is created.
+[12/30/2026-11:42:38] [I] Starting inference
+[12/30/2026-11:42:42] [I] Warmup completed 2 queries over 200 ms
+[12/30/2026-11:42:42] [I] Timing trace has 22 queries over 3.4812 s
+[12/30/2026-11:42:42] [I] 
+[12/30/2026-11:42:42] [I] === Trace details ===
+[12/30/2026-11:42:42] [I] Trace averages of 10 runs:
+[12/30/2026-11:42:42] [I] Average on 10 runs - GPU latency: 144.267 ms - Host latency: 150.272 ms (enqueue 6.65455 ms)
+[12/30/2026-11:42:42] [I] Average on 10 runs - GPU latency: 159.877 ms - Host latency: 163.491 ms (enqueue 8.20178 ms)
+[12/30/2026-11:42:42] [I] 
+[12/30/2026-11:42:42] [I] === Performance summary ===
+[12/30/2026-11:42:42] [I] Throughput: 6.31966 qps
+[12/30/2026-11:42:42] [I] Latency: min = 132.793 ms, max = 170.92 ms, mean = 157.065 ms, median = 160.094 ms, percentile(90%) = 168.278 ms, percentile(95%) = 168.446 ms, percentile(99%) = 170.92 ms
+[12/30/2026-11:42:42] [I] Enqueue Time: min = 5.05145 ms, max = 9.60742 ms, mean = 7.56627 ms, median = 8.26294 ms, percentile(90%) = 8.95435 ms, percentile(95%) = 8.98779 ms, percentile(99%) = 9.60742 ms
+[12/30/2026-11:42:42] [I] H2D Latency: min = 3.47144 ms, max = 7.69054 ms, mean = 4.68091 ms, median = 3.6886 ms, percentile(90%) = 7.48273 ms, percentile(95%) = 7.50101 ms, percentile(99%) = 7.69054 ms
+[12/30/2026-11:42:42] [I] GPU Compute Time: min = 125.308 ms, max = 167.225 ms, mean = 152.373 ms, median = 156.46 ms, percentile(90%) = 164.763 ms, percentile(95%) = 164.894 ms, percentile(99%) = 167.225 ms
+[12/30/2026-11:42:42] [I] D2H Latency: min = 0.0065918 ms, max = 0.0164185 ms, mean = 0.0111861 ms, median = 0.010498 ms, percentile(90%) = 0.0134277 ms, percentile(95%) = 0.0144043 ms, percentile(99%) = 0.0164185 ms
+[12/30/2026-11:42:42] [I] Total Host Walltime: 3.4812 s
+[12/30/2026-11:42:42] [I] Total GPU Compute Time: 3.35221 s
+[12/30/2026-11:42:42] [W] * GPU compute time is unstable, with coefficient of variance = 9.10858%.
+[12/30/2026-11:42:42] [W]   If not already in use, locking GPU clock frequency or adding --useSpinWait may improve the stability.
+[12/30/2026-11:42:42] [I] Explanations of the performance metrics are printed in the verbose logs.
+[12/30/2026-11:42:42] [I] 
+&&&& PASSED TensorRT.trtexec [TensorRT v8602] # /usr/src/tensorrt/bin/trtexec --onnx=models/dfine_s_coco_800.onnx --fp16 --saveEngine=models/dfine_s_coco_800_fp16.engine --memPoolSize=workspace:2048 --minShapes=images:1x3x800x800,orig_target_sizes:1x2 --optShapes=images:8x3x800x800,orig_target_sizes:8x2 --maxShapes=images:13x3x800x800,orig_target_sizes:13x2

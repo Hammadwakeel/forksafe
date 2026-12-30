@@ -102,20 +102,31 @@ and built with `trtexec --fp16` (dynamic batch 1–13, opt 8). Latency = `trtexe
 | model @ input | batch 1 | batch 4 | batch 8 | batch 13 | images/s at batch 13 |
 |---|---|---|---|---|---|
 | D-FINE-N @ 640 | 7.91 ms | 28.34 ms | 55.87 ms | 95.54 ms | 141 |
+| D-FINE-N @ 800 | 10.26 ms | 39.99 ms | 79.66 ms | 134.70 ms | 100 |
+| D-FINE-N @ 960 | 14.45 ms | 56.05 ms | 111.41 ms | 186.06 ms | 73 |
 | D-FINE-S @ 640 | 14.55 ms | 57.30 ms | 113.80 ms | 190.13 ms | 69 |
+| D-FINE-S @ 800 | 20.57 ms | 81.82 ms | 160.19 ms | 268.30 ms | 49 |
+| D-FINE-S @ 960 | not measured | | | | |
 
-Thirteen cameras at the design's 10 FPS need 130 images/s: only N @ 640 fits on one node (with no headroom).
+Batching buys almost nothing on the Orin Nano (N @ 640: 132 images/s at batch 1, 150 at batch 8): the GPU is already
+saturated at batch 1. Thirteen cameras at the design's 10 FPS need 130 images/s: only N @ 640 fits on one node
+(with no headroom); S @ 640 needs two nodes. The S @ 960 engine build (dynamic batch 1–13) was stopped twice by the
+host memory guard (MemAvailable < 700 MB; builder workspace 2048 MB and 1024 MB), so it has no numbers.
+Full table incl. p99 and GPU compute time: `results/trt_latency.json`.
 
-Zero-shot person AP (COCO class "person" only; pycocotools AP@[.5:.95] / AP50; val segment):
+Zero-shot person AP (COCO class "person" only; pycocotools AP@[.5:.95] / AP50; val segment, every 10th frame):
 
 | model @ input | training cameras (18,512 persons) | held-out cameras (11,903 persons) |
 |---|---|---|
 | D-FINE-N @ 640 | 0.486 / 0.777 | 0.407 / 0.685 |
+| D-FINE-N @ 800 | 0.470 / 0.801 | 0.397 / 0.714 |
+| D-FINE-N @ 960 | 0.370 / 0.735 | 0.312 / 0.666 |
 | D-FINE-S @ 640 | 0.575 / 0.824 | 0.489 / 0.741 |
-| D-FINE-N @ 960 | 0.370 / 0.735 | 0.313 / 0.666 |
+| D-FINE-S @ 800 | 0.588 / 0.841 | 0.513 / 0.777 |
 
-Small persons (area < 32²) are essentially missed zero-shot (APs ≤ 0.024). Running the COCO model at 960 hurts
-(large persons fall outside its training scale). Raw: `results/zeroshot_person_val.json`.
+Small persons (area < 32²) are essentially missed zero-shot (APs ≤ 0.025). A larger input raises AP50 up to 800
+but N loses localisation quality (AP) at 800 and both N sizes lose at 960 (large persons fall outside the COCO
+training scale). Raw: `results/zeroshot_person_val.json`, `results/raw/detector/zeroshot/`.
 
 ## Definitions fixed before measurement
 
