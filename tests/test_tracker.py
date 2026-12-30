@@ -96,3 +96,14 @@ def test_class_aware_matching():
     out = run(trk, [[(q, 0, 0.9), (q + [0.1, 0], 1, 0.9)] for q in path])
     assert len(out[-1]) == 2
     assert len({i for o in out for i in o}) == 2
+
+
+def test_iou_tracker_and_naive_merge():
+    from forksafe.association import Detections
+    from forksafe.baseline import BaselineParams, IoUTracker, iou_matrix
+
+    a = np.array([[0, 0, 10, 10.0]])
+    assert abs(iou_matrix(a, np.array([[5, 0, 15, 10.0]]))[0, 0] - 1 / 3) < 1e-9
+    trk = IoUTracker(BaselineParams(n_init=2))
+    outs = [trk.step(Detections(a + [k, 0, k, 0], np.zeros(1, int), np.ones(1))) for k in range(5)]
+    assert outs[0] == [] and len(outs[1]) == 1 and {o[0][0] for o in outs[1:]} == {1}

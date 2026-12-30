@@ -193,6 +193,7 @@ Components removed one at a time (same data, `scripts/tracking/ablate_w015_val.p
 | single stage (no ByteTrack second stage) | 0.767 | 0.755 | 0.798 | 399 |
 | no cluster merge | 0.801 | 0.787 | 0.857 | 272 |
 | no occluded-foot check | 0.686 | 0.691 | 0.722 | 432 |
+| baseline: per-camera IoU tracking + naive merge (`forksafe/baseline.py`, grid-tuned on the same data) | 0.464 | 0.520 | 0.558 | 667 |
 
 These are validation numbers on the tuning data (selection effects included); design E6 reports them once on
 the test segment.
