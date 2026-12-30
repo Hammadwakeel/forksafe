@@ -1,0 +1,249 @@
+{
+  "data": "2026_Warehouse_020 frames 0-2999, every 3rd, GT boxes (upper bound)",
+  "candidates": [
+    {
+      "overrides": {
+        "assoc.extra_sigma": 0.25,
+        "assoc.gate_chi2": 13.8,
+        "assoc.max_dist[0]": 2.5,
+        "assoc.min_height_ratio": 0.9,
+        "tracker.n_init": 8,
+        "assoc.min_box_h": 30.0,
+        "assoc.max_dist[1]": 5.0,
+        "tracker.max_age_s": 4.0,
+        "tracker.max_dist[1]": 1.5,
+        "assoc.max_range[1]": 30.0
+      },
+      "HOTA": 0.3465803643716414,
+      "metrics": {
+        "all": {
+          "HOTA": 0.43793042025313905,
+          "DetA": 0.4424226894784213,
+          "AssA": 0.434675546251067,
+          "LocA": 0.8784587330689568,
+          "IDF1": 0.4961976215995509,
+          "MOTA": 0.4896928539418801,
+          "IDSW": 246.0,
+          "CLR_FP": 5645.0,
+          "CLR_FN": 23716.0,
+          "num_gt_ids": 69.0,
+          "num_pr_ids": 308.0
+        },
+        "Person": {
+          "HOTA": 0.46258274387632076,
+          "DetA": 0.4966188444716863,
+          "AssA": 0.4318553115201952,
+          "LocA": 0.8858962065264956,
+          "IDF1": 0.5222405461821453,
+          "MOTA": 0.5477199456598877,
+          "IDSW": 237.0,
+          "CLR_FP": 5071.0,
+          "CLR_FN": 16998.0,
+          "num_gt_ids": 60.0,
+          "num_pr_ids": 290.0
+        },
+        "Forklift": {
+          "HOTA": 0.2305779848669621,
+          "DetA": 0.12903145056707252,
+          "AssA": 0.4139088409869722,
+          "LocA": 0.7357923654113617,
+          "IDF1": 0.2935845032877199,
+          "MOTA": 0.15507529601103576,
+          "IDSW": 8.0,
+          "CLR_FP": 599.0,
+          "CLR_FN": 6743.0,
+          "num_gt_ids": 9.0,
+          "num_pr_ids": 18.0
+        }
+      },
+      "seconds": 103.65653324127197
+    },
+    {
+      "overrides": {
+        "assoc.extra_sigma": 0.25,
+        "assoc.gate_chi2": 13.8,
+        "assoc.max_dist[0]": 2.5,
+        "assoc.min_height_ratio": 0.9,
+        "tracker.n_init": 8,
+        "assoc.min_box_h": 30.0,
+        "assoc.max_dist[1]": 5.0,
+        "tracker.max_age_s": 4.0,
+        "tracker.max_dist[1]": 1.5,
+        "assoc.reliable_range[0]": 40.0,
+        "assoc.reliable_range[1]": 30.0
+      },
+      "HOTA": 0.3659899477257797,
+      "metrics": {
+        "all": {
+          "HOTA": 0.4190940081541432,
+          "DetA": 0.3855870908227258,
+          "AssA": 0.4562531970542073,
+          "LocA": 0.8868403903919603,
+          "IDF1": 0.48685643535980005,
+          "MOTA": 0.43157296011582613,
+          "IDSW": 138.0,
+          "CLR_FP": 2017.0,
+          "CLR_FN": 30824.0,
+          "num_gt_ids": 69.0,
+          "num_pr_ids": 148.0
+        },
+        "Person": {
+          "HOTA": 0.43692650153759355,
+          "DetA": 0.4253077211560023,
+          "AssA": 0.4494376482929249,
+          "LocA": 0.8936764213454506,
+          "IDF1": 0.5069827608965389,
+          "MOTA": 0.47444189865974573,
+          "IDSW": 124.0,
+          "CLR_FP": 1458.0,
+          "CLR_FN": 24338.0,
+          "num_gt_ids": 60.0,
+          "num_pr_ids": 129.0
+        },
+        "Forklift": {
+          "HOTA": 0.29505339391396584,
+          "DetA": 0.17082405521309588,
+          "AssA": 0.512293343133304,
+          "LocA": 0.7997168819978856,
+          "IDF1": 0.34992590009589397,
+          "MOTA": 0.1832394528106679,
+          "IDSW": 14.0,
+          "CLR_FP": 582.0,
+          "CLR_FN": 6509.0,
+          "num_gt_ids": 9.0,
+          "num_pr_ids": 19.0
+        }
+      },
+      "seconds": 94.92262077331543
+    },
+    {
+      "overrides": {
+        "assoc.extra_sigma": 0.25,
+        "assoc.gate_chi2": 13.8,
+        "assoc.max_dist[0]": 2.5,
+        "assoc.min_height_ratio": 0.9,
+        "tracker.n_init": 8,
+        "assoc.min_box_h": 30.0,
+        "assoc.max_dist[1]": 5.0,
+        "tracker.max_age_s": 4.0,
+        "tracker.max_dist[1]": 1.5,
+        "assoc.reliable_range[0]": 40.0,
+        "assoc.reliable_range[1]": 20.0
+      },
+      "HOTA": 0.3634930177197353,
+      "metrics": {
+        "all": {
+          "HOTA": 0.41891252060342055,
+          "DetA": 0.3836043965384636,
+          "AssA": 0.45813417165226644,
+          "LocA": 0.8881451464582364,
+          "IDF1": 0.4819032689381714,
+          "MOTA": 0.428711779103037,
+          "IDSW": 135.0,
+          "CLR_FP": 1865.0,
+          "CLR_FN": 31145.0,
+          "num_gt_ids": 69.0,
+          "num_pr_ids": 144.0
+        },
+        "Person": {
+          "HOTA": 0.43692650153759355,
+          "DetA": 0.4253077211560023,
+          "AssA": 0.4494376482929249,
+          "LocA": 0.8936764213454506,
+          "IDF1": 0.5069827608965389,
+          "MOTA": 0.47444189865974573,
+          "IDSW": 124.0,
+          "CLR_FP": 1458.0,
+          "CLR_FN": 24338.0,
+          "num_gt_ids": 60.0,
+          "num_pr_ids": 129.0
+        },
+        "Forklift": {
+          "HOTA": 0.29005953390187705,
+          "DetA": 0.15178818533218108,
+          "AssA": 0.5557297050028037,
+          "LocA": 0.8069204208389494,
+          "IDF1": 0.3049645390070922,
+          "MOTA": 0.16174272904931603,
+          "IDSW": 10.0,
+          "CLR_FP": 441.0,
+          "CLR_FN": 6841.0,
+          "num_gt_ids": 9.0,
+          "num_pr_ids": 15.0
+        }
+      },
+      "seconds": 100.38332676887512
+    },
+    {
+      "overrides": {
+        "assoc.extra_sigma": 0.25,
+        "assoc.gate_chi2": 13.8,
+        "assoc.max_dist[0]": 2.5,
+        "assoc.min_height_ratio": 0.9,
+        "tracker.n_init": 8,
+        "assoc.min_box_h": 30.0,
+        "assoc.max_dist[1]": 5.0,
+        "tracker.max_age_s": 4.0,
+        "tracker.max_dist[1]": 1.5,
+        "assoc.reliable_range[1]": 20.0,
+        "assoc.unreliable_ray_sigma": 5.0
+      },
+      "HOTA": 0.3733927085477605,
+      "metrics": {
+        "all": {
+          "HOTA": 0.45191033943292314,
+          "DetA": 0.4517649080578502,
+          "AssA": 0.4530963751467872,
+          "LocA": 0.883696670132922,
+          "IDF1": 0.5056901408450705,
+          "MOTA": 0.49463959460856977,
+          "IDSW": 231.0,
+          "CLR_FP": 5339.0,
+          "CLR_FN": 23750.0,
+          "num_gt_ids": 69.0,
+          "num_pr_ids": 300.0
+        },
+        "Person": {
+          "HOTA": 0.4740723233919968,
+          "DetA": 0.5025909285845979,
+          "AssA": 0.44816003262320747,
+          "LocA": 0.8875200468319416,
+          "IDF1": 0.5338934151914511,
+          "MOTA": 0.5538433463776637,
+          "IDSW": 220.0,
+          "CLR_FP": 4900.0,
+          "CLR_FN": 16884.0,
+          "num_gt_ids": 60.0,
+          "num_pr_ids": 284.0
+        },
+        "Forklift": {
+          "HOTA": 0.2727130937035242,
+          "DetA": 0.14599481045858193,
+          "AssA": 0.5115316239287582,
+          "LocA": 0.8095721801200704,
+          "IDF1": 0.2823808221675326,
+          "MOTA": 0.15496034026899644,
+          "IDSW": 10.0,
+          "CLR_FP": 457.0,
+          "CLR_FN": 6884.0,
+          "num_gt_ids": 9.0,
+          "num_pr_ids": 16.0
+        }
+      },
+      "seconds": 100.55665230751038
+    }
+  ],
+  "best": {
+    "assoc.extra_sigma": 0.25,
+    "assoc.gate_chi2": 13.8,
+    "assoc.max_dist[0]": 2.5,
+    "assoc.min_height_ratio": 0.9,
+    "tracker.n_init": 8,
+    "assoc.min_box_h": 30.0,
+    "assoc.max_dist[1]": 5.0,
+    "tracker.max_age_s": 4.0,
+    "tracker.max_dist[1]": 1.5,
+    "assoc.reliable_range[1]": 20.0,
+    "assoc.unreliable_ray_sigma": 5.0
+  }
+}

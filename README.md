@@ -157,6 +157,56 @@ warehouses test that, and those evaluations have not been run yet.
 
 D-FINE-N @ 640 is training with the same recipe on a second node. These are interim numbers.
 
+## BEV association and tracking (phase 2; GT 2D boxes as input = upper bound, not a system result)
+
+`forksafe/association.py`: every camera's boxes are lifted to the floor with a covariance; per class, the
+cameras' detections are matched one-to-one per camera to clusters (Hungarian, squared Mahalanobis distance of
+the floor positions under the summed covariances, chi-square and Euclidean gates), reliable views first, then
+disjoint clusters are merged; positions are the Huber-IRLS fusion of the members. Person views whose foot looks
+occluded or cut off (box shorter than 0.9 x the height of a standing person at the lifted point, or bottom on the
+image border; training analysis: `scripts/tracking/foot_check_train.py`) get their covariance inflated along the
+camera ray and cannot start a track on their own. `forksafe/tracker.py`: constant-velocity Kalman filter per
+object in BEV, ByteTrack two-stage matching, OC-SORT observation-centric recovery (OCR) and re-update (ORU),
+class-aware gates. No ReID / appearance bank yet. Detector rate 10 FPS (every 3rd frame), all cameras.
+
+Warehouse_015, val segment (frames 4500-5399), parameters tuned on the same segment by coordinate descent
+(144 configurations, `scripts/tracking/tune_bev.py`, `results/tracking_tuning_gtbox_val.json`); BEV metrics with a
+1 m threshold:
+
+| class | HOTA | DetA | AssA | IDF1 | MOTA | ID switches | GT ids / track ids |
+|---|---|---|---|---|---|---|---|
+| all (class-agnostic) | 0.810 | 0.821 | 0.801 | 0.874 | 0.888 | 257 | 77 / 148 |
+| Person | 0.808 | 0.821 | 0.795 | 0.868 | 0.883 | 255 | 73 / 143 |
+| Forklift (parked) | 0.853 | 0.831 | 0.886 | 0.993 | 0.987 | 0 | 2 / 2 |
+| Transporter | 0.918 | 0.918 | 0.918 | 0.993 | 0.987 | 0 | 1 / 1 |
+| NovaCarter | 0.794 | 0.781 | 0.807 | 0.968 | 0.937 | 2 | 1 / 2 |
+
+Default parameters gave HOTA 0.765 on the same data. The test segment has not been run.
+
+2026_Warehouse_020 (development scene; Person + Forklift; 16 cameras, whole recording at 10 FPS; parameters
+from Warehouse_015 plus range filters chosen on this scene, `results/tracking_tuning_gtbox_dev2026_radius0.json`,
+`scripts/tracking/dev2026_candidates.py`): HOTA 0.346 (Person 0.351, Forklift 0.309; Forklift DetA 0.196).
+The 2026 cameras are low (2.0-5.8 m) and nearly horizontal: on this scene 58 % of person views and 77 % of
+forklift views lift to more than 40 m from the camera, where the single-view floor error has a median of
+6.3 m (persons) and 16.2 m (forklifts), against 0.16-0.36 m for persons within 40 m
+(`scripts/tracking/range_analysis_2026.py`, every 30th frame, class priors re-fitted on the scene). Far views are therefore
+kept only as bearing-dominant evidence, and objects seen only from far are often not localised within 1 m.
+
+## Safety events: system alerts vs GT events (2026_Warehouse_020, development scene)
+
+Alert rule, footprint, k-of-n hysteresis and event matching are fixed in design §3.5 (written before any system
+result). (k, n) chosen on this scene by maximum F1 (`scripts/tracking/safety_dev.py`):
+
+| tracks from | GT events | alerts | recall | precision | F1 | lead time p50 / p10 | detected before closest approach | false alarms / camera-hour |
+|---|---|---|---|---|---|---|---|---|
+| GT 2D boxes -> pipeline (k=2, n=6) | 76 | 17 | 0.158 | 0.824 | 0.265 | 0.95 s / 0.58 s | 11 of 12 | 2.25 |
+| GT trajectories at 10 FPS, oracle (k=2, n=7) | 76 | 48 | 0.974 | 1.000 | 0.987 | 1.80 s / 0.84 s | 71 of 74 | 0.00 |
+
+The rule itself loses little at 10 FPS with a class footprint and velocity heading (oracle row). The pipeline
+loses the events because the forklift is not localised: only 20 of the 76 events have the forklift tracked
+within 1 m at any step of the event (17 with both objects). 2026_Warehouse_006 (test scene) has not been used.
+Raw: `results/safety_dev_020_gtbox.json`, `results/safety_dev_020_oracle.json`.
+
 ## Definitions fixed before measurement
 
 * Lifting, fusion: `forksafe/lifting.py` (module docstring).
