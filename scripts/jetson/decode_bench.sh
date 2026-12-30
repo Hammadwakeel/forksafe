@@ -22,7 +22,9 @@ for cfg in "max:0:" "realtime:1:" "max_vic960:0:960x544"; do
     sudo docker exec "$NAME" python3 /bench/jetson/decode_bench.py --streams "$N" --sync "$SYNC" \
         --seconds "$SECS" --warmup "$WARM" ${VIC:+--vic $VIC} 2>/dev/null | grep '^{' \
         | sed "s/^{/{\"mode\": \"$MODE\", /" >> "$OUT/decode_bench.jsonl"
-    sudo kill $TP 2>/dev/null || true; wait $TP 2>/dev/null || true
+    # sudo does not relay a signal sent from its own process group: kill the tegrastats child itself
+    sudo pkill -x -f "tegrastats --interval 500 --logfile $TLOG" 2>/dev/null || true
+    wait $TP 2>/dev/null || true
     sudo chown "$(id -u):$(id -g)" "$TLOG"
     tail -1 "$OUT/decode_bench.jsonl"
     sleep 3
