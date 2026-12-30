@@ -43,6 +43,7 @@ class AssocParams:
     # box height < 0.85 x the height a standing person of the prior height would have at the lifted foot point,
     # or with the box bottom on the image border, have median floor error 1.4-6.7 m vs 0.16 m otherwise).
     min_height_ratio: float = 0.85
+    foot_check: bool = True  # False = ablation: every view reliable
     unreliable_ray_sigma: float = 2.0  # m, std added along the camera ray to unreliable views
     unreliable_max_dist: float = 6.0  # m, Euclidean gate for an unreliable view
     unreliable_score: float = 0.3  # cluster score factor when no member view is reliable
@@ -126,7 +127,7 @@ def lift_frame(
         xy, cov = lift_boxes(cam, xyxy, cls, method=method, priors=pri, **kw)
         rel = np.ones(len(xy), bool)
         pl = np.isin(cls, params.person_like)
-        if pl.any():
+        if pl.any() and params.foot_check:
             h = np.array([pri[int(c)].height for c in cls[pl]])
             ratio = foot_height_ratio(cam, xyxy[pl], xy[pl], h)
             bcut = truncation_flags(xyxy[pl], cam.width, cam.height)[3]

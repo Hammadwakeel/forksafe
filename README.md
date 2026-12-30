@@ -182,6 +182,20 @@ Warehouse_015, val segment (frames 4500-5399), parameters tuned on the same segm
 | NovaCarter | 0.794 | 0.781 | 0.807 | 0.968 | 0.937 | 2 | 1 / 2 |
 
 Default parameters gave HOTA 0.765 on the same data. The test segment has not been run.
+Components removed one at a time (same data, `scripts/tracking/ablate_w015_val.py`):
+
+| configuration | HOTA | AssA | IDF1 | ID switches |
+|---|---|---|---|---|
+| full | 0.810 | 0.801 | 0.874 | 257 |
+| no OCR | 0.803 | 0.791 | 0.852 | 303 |
+| no ORU | 0.796 | 0.772 | 0.850 | 256 |
+| no OCR, no ORU | 0.797 | 0.776 | 0.846 | 283 |
+| single stage (no ByteTrack second stage) | 0.767 | 0.755 | 0.798 | 399 |
+| no cluster merge | 0.801 | 0.787 | 0.857 | 272 |
+| no occluded-foot check | 0.686 | 0.691 | 0.722 | 432 |
+
+These are validation numbers on the tuning data (selection effects included); design E6 reports them once on
+the test segment.
 
 2026_Warehouse_020 (development scene; Person + Forklift; 16 cameras, whole recording at 10 FPS; parameters
 from Warehouse_015 plus range filters chosen on this scene, `results/tracking_tuning_gtbox_dev2026_radius0.json`,
@@ -206,6 +220,12 @@ The rule itself loses little at 10 FPS with a class footprint and velocity headi
 loses the events because the forklift is not localised: only 20 of the 76 events have the forklift tracked
 within 1 m at any step of the event (17 with both objects). 2026_Warehouse_006 (test scene) has not been used.
 Raw: `results/safety_dev_020_gtbox.json`, `results/safety_dev_020_oracle.json`.
+
+Warehouse_015 val (30 s, 13 cameras, GT-box tracks, k = 2, n = 6 from 2026_Warehouse_020, no tuning;
+`scripts/tracking/safety_w015_val.py`): the Forklift rule raises 0 alerts next to the parked forklifts (0 GT
+events). The moving-robot rule (Transporter + NovaCarter as vehicles, a separate result): 32 GT events,
+19 alerts, recall 0.812, precision 0.737, median lead time 1.78 s, 5 false alarms (46.2 per camera-hour over
+0.11 camera-hours).
 
 ## Definitions fixed before measurement
 
