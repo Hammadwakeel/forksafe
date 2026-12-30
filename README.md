@@ -60,6 +60,27 @@ Floor error vs GT 3D centre, metres, p50 (p90):
 Single-view person p90 is dominated by occluded feet (visible box bottom above the floor contact); the
 Huber-robust multi-view fusion removes most of it. Raw numbers: `results/geometry_val.json`.
 
+## Edge: hardware decode scaling (Jetson Orin Nano 8 GB, JetPack 6.0, `nvpmodel` 15 W, default DVFS)
+
+`scripts/jetson/decode_bench.sh` (GStreamer `filesrc ! qtdemux ! h264parse ! nvv4l2decoder ! fakesink` per
+stream in the ForkSafe container, frames counted by a pad probe over 30 s after 5 s warm-up; root `tegrastats`
+every 0.5 s; streams are the dataset's 1080p30 H.264 High-profile cameras). Raw: `results/raw/decode_worker8/`,
+summary: `results/decode_scaling.json`.
+
+| streams | as fast as possible: total FPS (per stream) | paced at 30 FPS: total FPS | NVDEC load (paced) | CPU (paced) | VDD_IN (paced) |
+|---|---|---|---|---|---|
+| 1 | 260.2 (260.2) | 30.0 | 40 % @ 166 MHz | 1.1 % | 4.04 W |
+| 4 | 259.7 (64.9) | 120.0 | 64 % @ 363 MHz | 4.4 % | 4.31 W |
+| 8 | 259.8 (32.5) | 240.0 | 92 % @ 524 MHz | 3.3 % | 4.39 W |
+| 9 | 259.8 (28.8) | 259.8 (28.9 per stream) | 99 % @ 524 MHz | 4.5 % | 4.43 W |
+| 13 | 259.9 (20.0) | 259.9 (20.0 per stream) | 99 % @ 524 MHz | 4.7 % | 4.44 W |
+
+NVDEC saturates at ~260 FPS of 1080p H.264 regardless of the number of streams: **one Orin Nano decodes
+at most 8 cameras at the full 30 FPS** (13 cameras get 20 FPS each). Adding VIC scaling to 960×544 RGBA in
+NVMM costs 57–59 % VIC and no decode throughput. With all 13 cameras, either two nodes are needed for full
+frame rate or frames must be skipped before decode (the 10 FPS detector policy of design §3.2 still has to
+decode every frame of an H.264 stream with long GOPs).
+
 ## Definitions fixed before measurement
 
 * Lifting, fusion: `forksafe/lifting.py` (module docstring).
