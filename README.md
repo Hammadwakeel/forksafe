@@ -81,6 +81,42 @@ NVMM costs 57–59 % VIC and no decode throughput. With all 13 cameras, either t
 frame rate or frames must be skipped before decode (the 10 FPS detector policy of design §3.2 still has to
 decode every frame of an H.264 stream with long GOPs).
 
+## Detector data (design §2 splits)
+
+`forksafe prep-det` builds COCO-format sets from the GT visible 2D boxes (`results/det_data_summary.json`):
+every 10th frame (3 Hz; consecutive 30 FPS frames are near-duplicates). Train: frames 0–4499 of the 9 training
+cameras (4,050 images; 92,903 person, 3,600 forklift, 890 Transporter, 1,011 NovaCarter boxes). Val: frames
+4500–5399, training cameras (810 images) and held-out Camera_09–12 (360 images). Test sets are built but not
+evaluated. Boxes under 10 px high or 4 px wide are kept as `iscrowd` ignore regions (71 in train).
+Caveats: the 3,600 training forklift boxes come from 2 parked forklifts (one appearance and pose per camera),
+and the GT omits persons that are mostly outside the frame (e.g. a head at the bottom border), which costs
+detectors some precision against this GT.
+
+## Detector: D-FINE on the Orin Nano (TensorRT 8.6.2 FP16, 15 W, default DVFS)
+
+COCO-pretrained D-FINE (Apache-2.0, commit c09540b; COCO-only checkpoints, not the Objects365 ones) exported by
+`scripts/detector/export_dfine.py` (model + NMS-free deploy postprocessor, dynamic batch, plain resize to S×S)
+and built with `trtexec --fp16` (dynamic batch 1–13, opt 8). Latency = `trtexec` end-to-end median incl. H2D/D2H
+(`results/raw/detector/trt/`):
+
+| model @ input | batch 1 | batch 4 | batch 8 | batch 13 | images/s at batch 13 |
+|---|---|---|---|---|---|
+| D-FINE-N @ 640 | 7.91 ms | 28.34 ms | 55.87 ms | 95.54 ms | 141 |
+| D-FINE-S @ 640 | 14.55 ms | 57.30 ms | 113.80 ms | 190.13 ms | 69 |
+
+Thirteen cameras at the design's 10 FPS need 130 images/s: only N @ 640 fits on one node (with no headroom).
+
+Zero-shot person AP (COCO class "person" only; pycocotools AP@[.5:.95] / AP50; val segment):
+
+| model @ input | training cameras (18,512 persons) | held-out cameras (11,903 persons) |
+|---|---|---|
+| D-FINE-N @ 640 | 0.486 / 0.777 | 0.407 / 0.685 |
+| D-FINE-S @ 640 | 0.575 / 0.824 | 0.489 / 0.741 |
+| D-FINE-N @ 960 | 0.370 / 0.735 | 0.313 / 0.666 |
+
+Small persons (area < 32²) are essentially missed zero-shot (APs ≤ 0.024). Running the COCO model at 960 hurts
+(large persons fall outside its training scale). Raw: `results/zeroshot_person_val.json`.
+
 ## Definitions fixed before measurement
 
 * Lifting, fusion: `forksafe/lifting.py` (module docstring).
