@@ -128,6 +128,28 @@ Small persons (area < 32²) are essentially missed zero-shot (APs ≤ 0.025). A 
 but N loses localisation quality (AP) at 800 and both N sizes lose at 960 (large persons fall outside the COCO
 training scale). Raw: `results/zeroshot_person_val.json`, `results/raw/detector/zeroshot/`.
 
+### Fine-tuning (4 classes, running)
+
+D-FINE initialised from COCO (Person head rows copied from COCO "person", other classes fresh), trained on the
+train segment of cameras 01–08 (`scripts/detector/train_dfine.sh`; batch 4, 36 epochs, LR scaled linearly from the
+D-FINE COCO recipe, input 640), on the Orin Nano itself inside a 3.5 GB cgroup plus a host-memory watchdog.
+Validation = val segment, training cameras (810 images). The model and the deployment input size are chosen on
+val only: each fine-tuned model is exported at 640/800/960 and the best val AP within the latency budget is taken.
+
+D-FINE-S @ 640, epoch 10 of 36 (PyTorch FP32 validation, faster-coco-eval; per class from the eval dump with
+`scripts/detector/per_class_from_eval.py`):
+
+| class | AP | AP50 | AP75 |
+|---|---|---|---|
+| Person | 0.781 | 0.952 | 0.836 |
+| Forklift | 0.911 | 0.990 | 0.989 |
+| Transporter | 0.550 | 0.798 | 0.586 |
+| NovaCarter | 0.285 | 0.411 | 0.342 |
+| mean | 0.632 | 0.788 | 0.688 |
+
+Val AP (4-class mean) by epoch: 0.312, 0.432, 0.464, 0.521, 0.579, 0.598, 0.612, 0.620, 0.626, 0.628, 0.632
+(epochs 0–10). D-FINE-N @ 640 is training with the same recipe on a second node. These are interim numbers.
+
 ## Definitions fixed before measurement
 
 * Lifting, fusion: `forksafe/lifting.py` (module docstring).
