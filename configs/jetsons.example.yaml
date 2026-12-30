@@ -1,0 +1,5 @@
+# Copy to configs/local.yaml (gitignored) and fill in. Never commit host addresses or credentials.
+jetsons:
+  - name: jetson-a
+    host: user@jetson-a.local
+    repo: ~/portfolio/forksafe

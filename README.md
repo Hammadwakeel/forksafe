@@ -1,1 +1,71 @@
 # ForkSafe
+
+Multi-camera forklift–pedestrian safety analytics in world coordinates on NVIDIA Jetson Orin Nano.
+Research design (written before any measurement): [docs/design.md](docs/design.md).
+
+Status: **phase 1** (geometry, ground truth, metrics, detector data, Jetson environment, detector baseline).
+All numbers below are measured with the commands shown; nothing is estimated.
+
+## Data
+
+NVIDIA PhysicalAI-SmartSpaces `MTMC_Tracking_2025/val/Warehouse_015`
+(<https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces>, licence **CC BY 4.0**): 13 calibrated
+1080p30 cameras, 9,000 frames, 3D/2D ground truth for Person, Forklift, Transporter, NovaCarter. The scene is
+synthetic (Omniverse digital humans). The dataset is **not** in this repository; point `configs/warehouse_015.yaml`
+`dataset.root` (or `FORKSAFE_DATASET`) at a local copy.
+
+Scene facts that matter for the evaluation (from the GT, `forksafe gt-events`):
+73 persons, 2 forklifts, 1 Transporter, 1 NovaCarter. **Both forklifts are parked for all 9,000 frames**
+(speed 0.0 m/s), so the design §3.5 conflict rule (forklift faster than 0.3 m/s) yields **0 GT forklift
+events** in every split, while persons are within 3 m of a parked forklift in 49,258 / 11,749 / 42,994
+person–forklift pair-frames (train / val / test). This scene therefore measures false alarms of
+proximity rules, not recall; a scene with moving forklifts is needed for event recall (open item).
+
+Splits (fixed in the design): train frames 0–4499, val 4500–5399, test 5400–8999 (used once per reported
+configuration; the CLI refuses `--split test` without `--allow-test`). Cameras Camera_09–12 are held out of
+detector training.
+
+## Geometry (validation segment, GT boxes as input)
+
+`forksafe geometry --split val` (every 10th frame of 4500–5399; priors and fusion parameters fitted on
+train frames only). GT 2D boxes are *visible-part* boxes, so occluded feet are included: this is the
+localisation error of a perfect detector.
+
+Projection check (GT 3D box projected into each camera vs GT 2D box; boxes not touching the border, h ≥ 40 px):
+person head-top |Δv| p50 3.4 px, GT floor point vs box bottom-centre |Δu| 4.9 px / |Δv| 4.8 px (n = 24,789).
+
+Floor error vs GT 3D centre, metres, p50 (p90):
+
+| Class | single view, bottom-centre homography | single view, height prior + VP axis | multi-view fused (≥ 2 cams) |
+|---|---|---|---|
+| Person | 0.175 (2.974) | 0.178 (2.238) | **0.053 (0.133)** |
+| Forklift | 0.795 (1.067) | 0.240 (0.625) | **0.134 (0.232)** |
+| Transporter | 0.533 (0.690) | 0.125 (0.245) | **0.068 (0.122)** |
+| NovaCarter | 0.552 (0.862) | 0.413 (0.734) | **0.127 (0.218)** |
+
+Single-view person p90 is dominated by occluded feet (visible box bottom above the floor contact); the
+Huber-robust multi-view fusion removes most of it. Raw numbers: `results/geometry_val.json`.
+
+## Definitions fixed before measurement
+
+* Lifting, fusion: `forksafe/lifting.py` (module docstring).
+* Safety conflict and GT events (design §3.5): `forksafe/safety.py` (module docstring): distance is person
+  centre to the vehicle footprint rectangle, velocities are causal 0.5 s differences, TTC is the exact
+  constant-velocity entry time into the footprint, one event per maximal run of conflict frames per pair.
+* BEV tracking metrics: `forksafe/metrics/bev.py`, similarity `max(0, 1 − d / 1 m)` for HOTA and
+  d ≤ 1 m for IDF1/CLEAR; checked against TrackEval in `tests/test_metrics_bev.py`.
+
+## Usage
+
+```bash
+python -m venv .venv && .venv/bin/pip install -e ".[test,vision,eval]"
+forksafe gt-index                       # stream ground_truth.json (305 MB) once into data/cache/*.npz
+forksafe geometry --split val           # projection / lifting / multi-view errors -> results/
+forksafe gt-events                      # design §3.5 GT conflict events -> results/
+forksafe prep-det --workers 2           # COCO detector data + frames -> data/det/
+pytest -q && ruff check . && ruff format --check .
+```
+
+## Licence
+
+MIT (code). Dataset: CC BY 4.0, NVIDIA PhysicalAI-SmartSpaces (not redistributed here).
