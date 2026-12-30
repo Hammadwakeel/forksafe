@@ -47,6 +47,9 @@ class AssocParams:
     unreliable_max_dist: float = 6.0  # m, Euclidean gate for an unreliable view
     unreliable_score: float = 0.3  # cluster score factor when no member view is reliable
     person_like: Tuple[int, ...] = (0, 4)
+    # Std (m) added along the camera ray to *every* view of a class (bearing-dominant fusion), e.g. for scenes
+    # with low, near-horizontal cameras where the floor range of a box is unreliable. Empty = off.
+    ray_sigma: Mapping[int, float] = field(default_factory=dict)
 
 
 @dataclass
@@ -121,11 +124,13 @@ def lift_frame(
             ratio = foot_height_ratio(cam, xyxy[pl], xy[pl], h)
             bcut = truncation_flags(xyxy[pl], cam.width, cam.height)[3]
             rel[pl] = (ratio >= params.min_height_ratio) & ~bcut
-        if (~rel).any():
-            u = xy[~rel] - cam.ground_xy()
+        add = np.where(rel, 0.0, params.unreliable_ray_sigma**2)
+        if params.ray_sigma:
+            add = add + np.array([params.ray_sigma.get(int(c), 0.0) ** 2 for c in cls])
+        if (add > 0).any():
+            u = xy - cam.ground_xy()
             u /= np.maximum(np.linalg.norm(u, axis=1, keepdims=True), 1e-9)
-            cov = cov.copy()
-            cov[~rel] += params.unreliable_ray_sigma**2 * np.einsum("ni,nj->nij", u, u)
+            cov = cov + add[:, None, None] * np.einsum("ni,nj->nij", u, u)
         n = len(xy)
         parts["cam"].append(np.full(n, ci))
         parts["det"].append(np.arange(n))

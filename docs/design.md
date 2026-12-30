@@ -139,7 +139,7 @@ location, 3D box size and yaw, global object id and visible 2D box per camera
   (k, n chosen on the validation segment) and velocity estimated over 0.5 s.
 - System alert definition (fixed 2026-12-30, before any system safety result): the rule is evaluated on
   confirmed BEV tracks at the tracker rate (10 FPS): person tracks vs Forklift tracks; vehicle footprint =
-  mean GT (sx, sy) of the class on the development scene; vehicle heading = direction of its 0.5 s causal
+  mean GT (sx, sy) of the class on the development scene, as (longer side along the heading, shorter side across); vehicle heading = direction of its 0.5 s causal
   velocity when faster than 0.3 m/s, otherwise the last such heading (0 before the first); velocities are
   0.5 s causal differences of track positions; the occupant rule is applied to track pairs as to GT pairs.
   A pair is *alerting* at step t when at least k of its last n steps are conflict steps; each maximal run of

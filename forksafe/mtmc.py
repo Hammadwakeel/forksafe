@@ -71,30 +71,57 @@ class TrackingOutput:
     n_clusters: List[int] = field(default_factory=list)
 
 
-def run_tracking(
+@dataclass
+class FrameClusters:
+    frame: int
+    xy: np.ndarray  # (K, 2)
+    cov: np.ndarray  # (K, 2, 2)
+    cls: np.ndarray  # (K,)
+    score: np.ndarray  # (K,)
+    n_views: np.ndarray  # (K,)
+
+
+def cluster_frames(
     cams: Sequence[Camera], source: Iterator[Tuple[int, List[Optional[Detections]]]], cfg: PipelineConfig
-) -> TrackingOutput:
-    trk = BEVTracker(cfg.tracker)
-    out = TrackingOutput(np.zeros(0, int), [], [], [])
-    frames = []
+) -> List[FrameClusters]:
+    """Lifting + per-frame cross-camera association for every frame of ``source``."""
+    out: List[FrameClusters] = []
     for f, dets in source:
         fr = lift_frame(cams, dets, cfg.priors, cfg.method, cfg.px_sigma_frac, cfg.assoc)
-        clusters = associate_frame(fr, cfg.assoc, cfg.fusion)
-        if clusters:
-            xy = np.array([c.xy for c in clusters])
-            cov = np.array([c.cov for c in clusters])
-            cl = np.array([c.cls for c in clusters])
-            sc = np.array([c.score for c in clusters])
+        cl = associate_frame(fr, cfg.assoc, cfg.fusion)
+        if cl:
+            out.append(
+                FrameClusters(
+                    f,
+                    np.array([c.xy for c in cl]),
+                    np.array([c.cov for c in cl]),
+                    np.array([c.cls for c in cl]),
+                    np.array([c.score for c in cl]),
+                    np.array([len(c.members) for c in cl]),
+                )
+            )
         else:
-            xy, cov, cl, sc = np.zeros((0, 2)), np.zeros((0, 2, 2)), np.zeros(0, int), np.zeros(0)
-        ids, tc, txy = trk.step(xy, cov, cl, sc)
-        frames.append(f)
+            z = np.zeros(0, int)
+            out.append(FrameClusters(f, np.zeros((0, 2)), np.zeros((0, 2, 2)), z, np.zeros(0), z))
+    return out
+
+
+def track_clusters(clusters: Sequence[FrameClusters], params: TrackerParams) -> TrackingOutput:
+    trk = BEVTracker(params)
+    out = TrackingOutput(np.array([c.frame for c in clusters]), [], [], [])
+    for c in clusters:
+        ids, tc, txy = trk.step(c.xy, c.cov, c.cls, c.score)
         out.ids.append(ids)
         out.cls.append(tc)
         out.xy.append(txy)
-        out.n_clusters.append(len(clusters))
-    out.frames = np.array(frames)
+        out.n_clusters.append(len(c.xy))
     return out
+
+
+def run_tracking(
+    cams: Sequence[Camera], source: Iterator[Tuple[int, List[Optional[Detections]]]], cfg: PipelineConfig
+) -> TrackingOutput:
+    return track_clusters(cluster_frames(cams, source, cfg), cfg.tracker)
 
 
 def gt_sequence_parts(gt: GroundTruth, frames: np.ndarray, classes: Sequence[int]):
@@ -132,3 +159,49 @@ def evaluate_tracking(
         r["num_pr_ids"] = int(len(np.unique(np.concatenate(seq.pr_ids)))) if any(len(p) for p in seq.pr_ids) else 0
         res[name] = r
     return res
+
+
+def load_geometry_params(path) -> Tuple[Dict[int, ClassPrior], Dict[int, FusionParams], float]:
+    """Priors / fusion parameters / pixel noise fitted on the training segment (``forksafe geometry``)."""
+    import json
+
+    with open(path, encoding="utf-8") as f:
+        g = json.load(f)
+    from .lifting import DEFAULT_FUSION, DEFAULT_PRIORS
+
+    priors = {**DEFAULT_PRIORS, **{int(k): ClassPrior(**v) for k, v in g["priors"].items()}}
+    fusion = {**DEFAULT_FUSION, **{int(k): FusionParams(**v) for k, v in g["fusion"].items()}}
+    return priors, fusion, float(g["px_sigma_frac"])
+
+
+def _replace_nested(obj, overrides: Mapping[str, object]):
+    import dataclasses
+
+    plain = {}
+    for k, v in overrides.items():
+        if "[" in k:  # e.g. "max_dist[0]": per-class mapping entry (ray_sigma[1] etc.)
+            name, key = k[:-1].split("[")
+            d = dict(plain.get(name, getattr(obj, name)))
+            d[int(key)] = v
+            plain[name] = d
+        else:
+            plain[k] = v
+    return dataclasses.replace(obj, **plain)
+
+
+def make_config(
+    geometry_json, step: int, fps: float = 30.0, overrides: Optional[Mapping[str, object]] = None
+) -> PipelineConfig:
+    """Pipeline config from the training-fitted geometry and ``{"assoc.x": .., "tracker.y": ..}`` overrides."""
+    priors, fusion, pxf = load_geometry_params(geometry_json)
+    overrides = dict(overrides or {})
+    a = {k.split(".", 1)[1]: v for k, v in overrides.items() if k.startswith("assoc.")}
+    t = {k.split(".", 1)[1]: v for k, v in overrides.items() if k.startswith("tracker.")}
+    t.setdefault("dt", step / fps)
+    return PipelineConfig(
+        assoc=_replace_nested(AssocParams(), a),
+        tracker=_replace_nested(TrackerParams(), t),
+        priors=priors,
+        fusion=fusion,
+        px_sigma_frac=pxf,
+    )
