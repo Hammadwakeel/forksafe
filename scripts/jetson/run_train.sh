@@ -7,7 +7,7 @@ REPO=$(cd "$(dirname "$0")/../.." && pwd); cd "$REPO"
 NAME=forksafe-train-${M}${S}${TAG:+-$TAG}
 mkdir -p logs runs
 sudo docker rm -f "$NAME" >/dev/null 2>&1 || true
-sudo docker run -d --rm --runtime nvidia --name "$NAME" --memory=3g --memory-swap=3g --shm-size=1g \
+sudo docker run -d --rm --runtime nvidia --name "$NAME" --memory=${MEM_LIMIT:-3500m} --memory-swap=${MEM_LIMIT:-3500m} --shm-size=1g \
   -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True -e TRAIN_WORKERS="$W" \
   -v "$REPO/models:/workspace/forksafe/models" -v "$REPO/data:/workspace/forksafe/data" \
   -v "$REPO/runs:/workspace/forksafe/runs" -v "$REPO/scripts:/workspace/forksafe/scripts" \
