@@ -1,0 +1,127 @@
+{
+  "train": {
+    "split": "train",
+    "frames": [
+      0,
+      4500
+    ],
+    "step": 10,
+    "cameras": [
+      "Camera",
+      "Camera_01",
+      "Camera_02",
+      "Camera_03",
+      "Camera_04",
+      "Camera_05",
+      "Camera_06",
+      "Camera_07",
+      "Camera_08"
+    ],
+    "images": 4050,
+    "boxes": {
+      "Person": 92903,
+      "Forklift": 3600,
+      "Transporter": 890,
+      "NovaCarter": 1011
+    },
+    "ignored_small_boxes": 71
+  },
+  "val": {
+    "split": "val",
+    "frames": [
+      4500,
+      5400
+    ],
+    "step": 10,
+    "cameras": [
+      "Camera",
+      "Camera_01",
+      "Camera_02",
+      "Camera_03",
+      "Camera_04",
+      "Camera_05",
+      "Camera_06",
+      "Camera_07",
+      "Camera_08"
+    ],
+    "images": 810,
+    "boxes": {
+      "Person": 18512,
+      "Forklift": 720,
+      "Transporter": 283,
+      "NovaCarter": 69
+    },
+    "ignored_small_boxes": 13
+  },
+  "val_holdout": {
+    "split": "val",
+    "frames": [
+      4500,
+      5400
+    ],
+    "step": 10,
+    "cameras": [
+      "Camera_09",
+      "Camera_10",
+      "Camera_11",
+      "Camera_12"
+    ],
+    "images": 360,
+    "boxes": {
+      "Person": 11903,
+      "Forklift": 360,
+      "Transporter": 160,
+      "NovaCarter": 142
+    },
+    "ignored_small_boxes": 3
+  },
+  "test": {
+    "split": "test",
+    "frames": [
+      5400,
+      9000
+    ],
+    "step": 10,
+    "cameras": [
+      "Camera",
+      "Camera_01",
+      "Camera_02",
+      "Camera_03",
+      "Camera_04",
+      "Camera_05",
+      "Camera_06",
+      "Camera_07",
+      "Camera_08"
+    ],
+    "images": 3240,
+    "boxes": {
+      "Person": 73446,
+      "Forklift": 2880,
+      "Transporter": 1014,
+      "NovaCarter": 256
+    },
+    "ignored_small_boxes": 51
+  },
+  "test_holdout": {
+    "split": "test",
+    "frames": [
+      5400,
+      9000
+    ],
+    "step": 10,
+    "cameras": [
+      "Camera_09",
+      "Camera_10",
+      "Camera_11",
+      "Camera_12"
+    ],
+    "images": 1440,
+    "boxes": {
+      "Person": 47569,
+      "Forklift": 1440,
+      "Transporter": 424,
+      "NovaCarter": 372
+    },
+    "ignored_small_boxes": 16
+  }
+}
