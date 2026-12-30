@@ -25,11 +25,15 @@ from pycocotools.coco import COCO
 from pycocotools.cocoeval import COCOeval
 
 TRT_TO_TORCH = {
-    trt.float32: torch.float32,
-    trt.float16: torch.float16,
-    trt.int32: torch.int32,
-    trt.int64: torch.int64,
-    trt.bool: torch.bool,
+    getattr(trt, name): dt
+    for name, dt in [
+        ("float32", torch.float32),
+        ("float16", torch.float16),
+        ("int32", torch.int32),
+        ("int64", torch.int64),  # TensorRT >= 9 only
+        ("bool", torch.bool),
+    ]
+    if hasattr(trt, name)
 }
 
 
