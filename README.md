@@ -18,8 +18,15 @@ Scene facts that matter for the evaluation (from the GT, `forksafe gt-events`):
 73 persons, 2 forklifts, 1 Transporter, 1 NovaCarter. **Both forklifts are parked for all 9,000 frames**
 (speed 0.0 m/s), so the design §3.5 conflict rule (forklift faster than 0.3 m/s) yields **0 GT forklift
 events** in every split, while persons are within 3 m of a parked forklift in 49,258 / 11,749 / 42,994
-person–forklift pair-frames (train / val / test). This scene therefore measures false alarms of
-proximity rules, not recall; a scene with moving forklifts is needed for event recall (open item).
+person–forklift pair-frames (train / val / test). The same holds for the cross-scene test
+scene Warehouse_006 (all forklifts parked). **No forklift-conflict precision/recall is reported**, and the
+thresholds are not loosened to create events. These scenes measure false alarms of proximity rules near
+parked forklifts; a data source with moving forklifts is needed for event recall (open item).
+Moving-robot events (same rule, vehicle = Transporter or NovaCarter, ≤ 0.5 m/s) are kept as a separate,
+clearly labelled result: 65 / 32 / 26 events in train / val / test (`results/gt_events_transporter-novacarter.json`).
+
+Cross-scene tests (test only, no training or tuning): Warehouse_006 (primary; 10 cameras, all 4 classes)
+and Warehouse_016 (person-only check; 12 cameras, no forklifts).
 
 Splits (fixed in the design): train frames 0–4499, val 4500–5399, test 5400–8999 (used once per reported
 configuration; the CLI refuses `--split test` without `--allow-test`). Cameras Camera_09–12 are held out of

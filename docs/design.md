@@ -37,6 +37,15 @@ location, 3D box size and yaw, global object id and visible 2D box per camera
     on it. Detection, geometry, tracking and safety are reported on it as the "cross-scene" row.
   - Secondary, person-only: `MTMC_Tracking_2025/val/Warehouse_016` (12 cameras; Person, Transporter,
     FourierGR1T2 humanoid; no forklifts). Only a person detection / localisation / tracking check.
+- **Limitation (measured from the GT, not a design choice):** every forklift in Warehouse_015 (ids 182, 183)
+  and Warehouse_006 is parked for the whole recording (GT path length 0.0 m). With the §3.5 rule (forklift
+  faster than 0.3 m/s) there are therefore **zero forklift conflict events** in both scenes, so no forklift
+  event precision/recall/lead time can be measured on this data, and the thresholds are not loosened to
+  create events. What these scenes do measure for safety: false alarms of each rule variant while persons
+  walk near parked forklifts (49,258 person–forklift pair-frames within 3 m in the W015 train segment).
+  The moving vehicles are the Transporter and NovaCarter robots (≤ ~0.5 m/s); conflicts with them under the
+  same rule are reported as a separate, clearly labelled "moving-robot events" result, never as forklift
+  events. Covering moving forklifts needs another data source (open item).
 
 ## 3. Pipeline
 
@@ -103,6 +112,11 @@ location, 3D box size and yaw, global object id and visible 2D box per camera
 - Events are defined from the ground truth, not from the system: a **conflict** is a person within
   `d_alert` = 3.0 m of a forklift that moves faster than 0.3 m/s *and* a constant-velocity
   time-to-collision below 2.0 s. Each contiguous conflict interval is one event.
+  Exact geometry (fixed before results, `forksafe/safety.py`): distance from the person centre to the
+  forklift footprint rectangle; causal 0.5 s velocities; TTC = first entry time into the footprint under
+  constant velocities. On Warehouse_015/006 the rule yields no forklift events (forklifts parked; see §2), so
+  §3.5 metrics there are limited to false alarms per camera-hour; moving-robot (Transporter, NovaCarter)
+  events under the same rule are a separate result.
 - The system raises an alert from its own tracks with the same rule plus k-of-n hysteresis
   (k, n chosen on the validation segment) and velocity estimated over 0.5 s.
 - Metrics: event-level precision, recall and F1, alert lead time (seconds before the closest
