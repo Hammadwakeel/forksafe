@@ -28,6 +28,7 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
+PRIOR_FIT_RANGE = 20.0  # m, 2026 scenes: radius fitted on views lifted within 20 m (see eval_geometry)
 sys.path.insert(0, str(REPO))
 
 from forksafe import eval_geometry as eg  # noqa: E402
@@ -36,7 +37,13 @@ from forksafe.calibration import load_calibration  # noqa: E402
 from forksafe.config import load_config  # noqa: E402
 from forksafe.gt import CLASS_ID, load_gt  # noqa: E402
 from forksafe.safety import SafetyRule, gt_conflict_events  # noqa: E402
-from forksafe.safety_eval import assign_tracks, footprint_from_gt, match_events, system_alerts  # noqa: E402
+from forksafe.safety_eval import (  # noqa: E402
+    alerts_from_conflicts,
+    assign_tracks,
+    footprint_from_gt,
+    match_events,
+    pair_conflicts,
+)
 
 DEV = Path("D:/Lab/datasets/smartspaces/2026_Warehouse_020")
 CLASSES = (0, 1)  # Person, Forklift
@@ -58,6 +65,7 @@ def main() -> int:
     ap.add_argument("--set", action="append", default=[])
     ap.add_argument("--out", default=str(REPO / "results/safety_dev_020_gtbox.json"))
     ap.add_argument("--tag", default="")
+    ap.add_argument("--oracle", action="store_true", help="GT trajectories as tracks (isolates the alert rule)")
     args = ap.parse_args()
     if "2026_Warehouse_006" in args.dataset:
         print("2026_Warehouse_006 is the test scene: not used for development")
@@ -73,20 +81,26 @@ def main() -> int:
         k, v = kv.split("=", 1)
         overrides[k] = parse_val(v)
     pc = mtmc.make_config(REPO / "results/geometry_val.json", STEP, overrides=overrides)
-    pc.priors = eg.fit_priors_on_train(cams, gt, (0, gt.num_frames), 90, pc.priors)
+    pc.priors = eg.fit_priors_on_train(cams, gt, (0, gt.num_frames), 90, pc.priors, max_range=PRIOR_FIT_RANGE)
     frames = mtmc.eval_frames((0, gt.num_frames), STEP)
 
     akey = json.dumps({k: v for k, v in overrides.items() if k.startswith("assoc.")}, sort_keys=True)
     h = hashlib.sha1((akey + args.dataset).encode()).hexdigest()[:10]
     cache = cfg.cache_dir / f"clusters_{Path(args.dataset).name.lower()}_{h}.pkl"
-    if cache.exists():
+    if args.oracle:
+        clusters = []
+    elif cache.exists():
         clusters = pickle.loads(cache.read_bytes())
     else:
         src = mtmc.gt_box_detections(gt, names, frames, classes=CLASSES)
         clusters = mtmc.cluster_frames([cams[n] for n in names], src, pc)
         cache.write_bytes(pickle.dumps(clusters))
     t1 = time.time()
-    out = mtmc.track_clusters(clusters, pc.tracker)
+    if args.oracle:
+        gids, gcls, gxy = mtmc.gt_sequence_parts(gt, frames, CLASSES)
+        out = mtmc.TrackingOutput(frames, gids, gcls, gxy)
+    else:
+        out = mtmc.track_clusters(clusters, pc.tracker)
     track = mtmc.evaluate_tracking(gt, out, classes=CLASSES)
     t2 = time.time()
 
@@ -95,11 +109,12 @@ def main() -> int:
     rule10 = SafetyRule(fps=30.0 / STEP)
     foot = {CLASS_ID["Forklift"]: footprint_from_gt(gt, "Forklift")}
     assign = assign_tracks(gt, out, CLASSES)
+    pc_all = pair_conflicts(out, rule10, foot)
     grid = []
     for k, n in KN:
-        alerts, st = system_alerts(out, rule10, foot, k, n)
+        alerts = alerts_from_conflicts(pc_all, out.frames, k, n)
         r = match_events(alerts, gt_events, assign, out.frames, n_cameras=len(names))
-        grid.append({"k": k, "n": n, **{m: r[m] for m in r if m not in ("per_event", "alert_matched")}, **st})
+        grid.append({"k": k, "n": n, **{m: r[m] for m in r if m not in ("per_event", "alert_matched")}})
 
     def key(g):
         f1 = g["f1"] if np.isfinite(g["f1"]) else -1
@@ -107,11 +122,30 @@ def main() -> int:
         return (round(f1, 6), lead, -g["n"])
 
     best = max(grid, key=key)
-    alerts, _ = system_alerts(out, rule10, foot, best["k"], best["n"])
+    alerts = alerts_from_conflicts(pc_all, out.frames, best["k"], best["n"])
     best_full = match_events(alerts, gt_events, assign, out.frames, n_cameras=len(names))
+    # diagnostic: were the event's person and forklift tracked (assigned to some track) during the event?
+    sidx = {int(f): i for i, f in enumerate(out.frames.tolist())}
+    for pe in best_full["per_event"]:
+        st = [sidx[f] for f in range(pe["start"] - pe["start"] % STEP, pe["end"] + 1, STEP) if f in sidx]
+        gp = [any(v == pe["person_id"] for v in assign[i].values()) for i in st]
+        gv = [any(v == pe["vehicle_id"] for v in assign[i].values()) for i in st]
+        pe["person_tracked_frac"] = float(np.mean(gp)) if st else float("nan")
+        pe["vehicle_tracked_frac"] = float(np.mean(gv)) if st else float("nan")
+        pe["both_tracked_frac"] = float(np.mean(np.array(gp) & np.array(gv))) if st else float("nan")
+    pev = best_full["per_event"]
+    coverage = {
+        "events_both_tracked_any_step": int(sum(1 for p in pev if p["both_tracked_frac"] > 0)),
+        "events_vehicle_tracked_any_step": int(sum(1 for p in pev if p["vehicle_tracked_frac"] > 0)),
+        "events_person_tracked_any_step": int(sum(1 for p in pev if p["person_tracked_frac"] > 0)),
+        "events": len(pev),
+    }
     res = {
         "scene": Path(args.dataset).name,
-        "input": "GT 2D boxes as detections (upper bound of the pipeline, not a system result)",
+        "event_tracking_coverage": coverage,
+        "input": "GT 3D trajectories as tracks (oracle)"
+        if args.oracle
+        else "GT 2D boxes as detections (upper bound of the pipeline, not a system result)",
         "tag": args.tag,
         "step": STEP,
         "classes": [int(c) for c in CLASSES],
@@ -120,6 +154,7 @@ def main() -> int:
         "footprint_forklift_m": foot[CLASS_ID["Forklift"]],
         "tracking": track,
         "gt_event_stats": gt_stats,
+        "system_conflict_stats": pc_all.stats,
         "kn_selection": "max F1, ties: larger median lead time, then smaller n",
         "best_kn": {"k": best["k"], "n": best["n"]},
         "best": {m: v for m, v in best_full.items() if m != "alert_matched"},
@@ -136,6 +171,7 @@ def main() -> int:
         f"precision {b['precision']:.3f} F1 {b['f1']:.3f} lead p50 {b['lead_s_median']:.2f} s "
         f"FA/cam-h {b['false_alarms_per_camera_hour']:.2f}  ({time.time() - t0:.0f} s)"
     )
+    print("event coverage", coverage)
     return 0
 
 

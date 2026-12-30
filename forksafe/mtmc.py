@@ -184,6 +184,8 @@ def _replace_nested(obj, overrides: Mapping[str, object]):
             d = dict(plain.get(name, getattr(obj, name)))
             d[int(key)] = v
             plain[name] = d
+        elif isinstance(v, Mapping):  # per-class mapping given whole (JSON keys are strings)
+            plain[k] = {int(kk): vv for kk, vv in v.items()}
         else:
             plain[k] = v
     return dataclasses.replace(obj, **plain)

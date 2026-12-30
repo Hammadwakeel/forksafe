@@ -72,6 +72,75 @@ def hysteresis(conflict: np.ndarray, k: int, n: int) -> np.ndarray:
     return (c - prev[: len(c)]) >= k
 
 
+@dataclass
+class PairConflicts:
+    """Conflict steps of every (person track, vehicle track) pair with at least one conflict step."""
+
+    pairs: List[Tuple[int, int, int, np.ndarray]]  # (person tid, vehicle tid, first step, bool conflict per step)
+    stats: Dict[str, float]
+
+
+def pair_conflicts(
+    out: TrackingOutput,
+    rule: SafetyRule,
+    footprint: Mapping[int, Tuple[float, float]],
+    vehicle_classes: Sequence[str] = ("Forklift",),
+    exclude_occupants: bool = True,
+) -> PairConflicts:
+    """Evaluate the conflict rule on tracks, vehicle by vehicle over its lifetime (memory ~ lifetime x persons).
+
+    ``rule.fps`` must be the tracker rate (steps per second).
+    """
+    pid, pxy = dense_tracks(out, [CLASS_ID["Person"]])
+    stats: Dict[str, float] = {"person_tracks": len(pid), "vehicle_tracks": 0, "occupant_pairs": 0, "conflict_steps": 0}
+    pairs: List[Tuple[int, int, int, np.ndarray]] = []
+    if not len(pid):
+        return PairConflicts(pairs, stats)
+    p_alive = np.isfinite(pxy[..., 0])
+    w = rule.window
+    for c_name in vehicle_classes:
+        c = CLASS_ID[c_name]
+        vid, vxy = dense_tracks(out, [c])
+        stats["vehicle_tracks"] += len(vid)
+        half_c = 0.5 * np.asarray(footprint[c], float)
+        for v in range(len(vid)):
+            alive = np.flatnonzero(np.isfinite(vxy[:, v, 0]))
+            if len(alive) <= w:
+                continue
+            t0, t1 = int(alive[0]), int(alive[-1]) + 1
+            persons = np.flatnonzero(p_alive[t0:t1].any(axis=0))
+            if not len(persons):
+                continue
+            vx = vxy[t0:t1, v : v + 1]
+            # coarse prefilter: persons that ever come within d_alert + footprint diagonal of the vehicle
+            d = np.linalg.norm(pxy[t0:t1, persons] - vx, axis=2)
+            near = persons[np.nanmin(np.where(np.isfinite(d), d, np.inf), axis=0) <= rule.d_alert + np.hypot(*half_c)]
+            if not len(near):
+                continue
+            yaw = heading_from_velocity(causal_velocity(vx, w, rule.fps), rule.v_min)
+            half = np.broadcast_to(half_c, vx.shape)
+            m = conflict_masks(pxy[t0:t1, near], vx, half, yaw, rule)
+            conflict = m["conflict"][:, :, 0]
+            if exclude_occupants:
+                occ = m["occupant"][:, 0]
+                stats["occupant_pairs"] += int(occ.sum())
+                conflict = conflict & ~occ[None]
+            for j in np.flatnonzero(conflict.any(axis=0)):
+                stats["conflict_steps"] += int(conflict[:, j].sum())
+                pairs.append((int(pid[near[j]]), int(vid[v]), t0, conflict[:, j].copy()))
+    return PairConflicts(pairs, stats)
+
+
+def alerts_from_conflicts(pc: PairConflicts, frames: np.ndarray, k: int, n: int) -> List[Alert]:
+    alerts: List[Alert] = []
+    for p, v, t0, conf in pc.pairs:
+        for s, e in runs(hysteresis(conf, k, n)):
+            s, e = s + t0, e + t0
+            alerts.append(Alert(p, v, int(frames[s]), int(frames[e]), tuple(range(s, e + 1))))
+    alerts.sort(key=lambda a: (a.start, a.person_tid, a.vehicle_tid))
+    return alerts
+
+
 def system_alerts(
     out: TrackingOutput,
     rule: SafetyRule,
@@ -81,41 +150,10 @@ def system_alerts(
     vehicle_classes: Sequence[str] = ("Forklift",),
     exclude_occupants: bool = True,
 ) -> Tuple[List[Alert], Dict[str, float]]:
-    """Alerts from tracks. ``rule.fps`` must be the tracker rate (steps per second)."""
-    pid, pxy = dense_tracks(out, [CLASS_ID["Person"]])
-    vcls = [CLASS_ID[c] for c in vehicle_classes]
-    alerts: List[Alert] = []
-    stats: Dict[str, float] = {"person_tracks": len(pid), "vehicle_tracks": 0, "occupant_pairs": 0}
-    if not len(pid):
-        return alerts, stats
-    vid_all, vxy_all, half_all = [], [], []
-    for c in vcls:
-        vid, vxy = dense_tracks(out, [c])
-        vid_all.append(vid)
-        vxy_all.append(vxy)
-        half_all.append(np.broadcast_to(0.5 * np.asarray(footprint[c], float), vxy.shape))
-    vid = np.concatenate(vid_all)
-    stats["vehicle_tracks"] = len(vid)
-    if not len(vid):
-        return alerts, stats
-    vxy = np.concatenate(vxy_all, axis=1)
-    half = np.concatenate(half_all, axis=1)
-    yaw = heading_from_velocity(causal_velocity(vxy, rule.window, rule.fps), rule.v_min)
-    masks = conflict_masks(pxy, vxy, half, yaw, rule)
-    conflict = masks["conflict"]
-    if exclude_occupants:
-        stats["occupant_pairs"] = int(masks["occupant"].sum())
-        conflict = conflict & ~masks["occupant"][None]
-    alerting = hysteresis(conflict, k, n)
-    stats["conflict_steps"] = int(conflict.sum())
-    for p, v in zip(*np.nonzero(alerting.any(axis=0))):
-        for s, e in runs(alerting[:, p, v]):
-            alerts.append(
-                Alert(int(pid[p]), int(vid[v]), int(out.frames[s]), int(out.frames[e]), tuple(range(s, e + 1)))
-            )
-    alerts.sort(key=lambda a: (a.start, a.person_tid, a.vehicle_tid))
-    stats["alerts"] = len(alerts)
-    return alerts, stats
+    """Alerts from tracks (``pair_conflicts`` + k-of-n hysteresis). ``rule.fps`` = tracker rate."""
+    pc = pair_conflicts(out, rule, footprint, vehicle_classes, exclude_occupants)
+    alerts = alerts_from_conflicts(pc, out.frames, k, n)
+    return alerts, {**pc.stats, "alerts": len(alerts)}
 
 
 def assign_tracks(

@@ -115,11 +115,23 @@ def lift_all(
 
 
 def fit_priors_on_train(
-    cams: Mapping[str, Camera], gt: GroundTruth, train: Tuple[int, int], step: int, base: Mapping[int, ClassPrior]
+    cams: Mapping[str, Camera],
+    gt: GroundTruth,
+    train: Tuple[int, int],
+    step: int,
+    base: Mapping[int, ClassPrior],
+    max_range: Optional[float] = None,
 ) -> Dict[int, ClassPrior]:
-    """Height = mean GT box height, radius = median along-ray offset of bottom-only estimates (training only)."""
+    """Height = mean GT box height, radius = median along-ray offset of bottom-only estimates (training only).
+
+    ``max_range`` (m): fit the radius only on views whose bottom-centre lift is within this distance of the
+    camera (on large scenes far, grazing and occluded views otherwise dominate the median).
+    """
     rows = (gt.frame >= train[0]) & (gt.frame < train[1])
     lifted = lift_all(cams, gt, train, step, "homography")
+    if max_range is not None:
+        near = np.linalg.norm(lifted["xy"] - lifted["cam_xy"], axis=1) <= max_range
+        lifted = {k: v[near] for k, v in lifted.items()}
     out: Dict[int, ClassPrior] = {}
     for c in range(len(CLASSES)):
         p = base[c]

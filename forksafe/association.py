@@ -50,6 +50,13 @@ class AssocParams:
     # Std (m) added along the camera ray to *every* view of a class (bearing-dominant fusion), e.g. for scenes
     # with low, near-horizontal cameras where the floor range of a box is unreliable. Empty = off.
     ray_sigma: Mapping[int, float] = field(default_factory=dict)
+    # Views are dropped when the lifted point is farther than max_range[class] (m) from the camera's floor point
+    # or the box is lower than min_box_h px (far, grazing views dominate the error on large scenes). Empty = off.
+    max_range: Mapping[int, float] = field(default_factory=dict)
+    min_box_h: float = 0.0
+    # Views lifted farther than reliable_range[class] (m) are kept but treated like occluded-foot views
+    # (along-ray covariance inflation, low cluster score when no member is reliable). Empty = off.
+    reliable_range: Mapping[int, float] = field(default_factory=dict)
 
 
 @dataclass
@@ -124,6 +131,9 @@ def lift_frame(
             ratio = foot_height_ratio(cam, xyxy[pl], xy[pl], h)
             bcut = truncation_flags(xyxy[pl], cam.width, cam.height)[3]
             rel[pl] = (ratio >= params.min_height_ratio) & ~bcut
+        if params.reliable_range:
+            rng = np.linalg.norm(xy - cam.ground_xy(), axis=1)
+            rel &= rng <= np.array([params.reliable_range.get(int(c), np.inf) for c in cls])
         add = np.where(rel, 0.0, params.unreliable_ray_sigma**2)
         if params.ray_sigma:
             add = add + np.array([params.ray_sigma.get(int(c), 0.0) ** 2 for c in cls])
@@ -131,14 +141,18 @@ def lift_frame(
             u = xy - cam.ground_xy()
             u /= np.maximum(np.linalg.norm(u, axis=1, keepdims=True), 1e-9)
             cov = cov + add[:, None, None] * np.einsum("ni,nj->nij", u, u)
-        n = len(xy)
-        parts["cam"].append(np.full(n, ci))
-        parts["det"].append(np.arange(n))
-        parts["xy"].append(xy)
-        parts["cov"].append(cov)
-        parts["cls"].append(cls)
-        parts["score"].append(np.asarray(d.score, dtype=np.float64))
-        parts["reliable"].append(rel)
+        keep = (xyxy[:, 3] - xyxy[:, 1]) >= params.min_box_h
+        if params.max_range:
+            rng = np.linalg.norm(xy - cam.ground_xy(), axis=1)
+            keep &= rng <= np.array([params.max_range.get(int(c), np.inf) for c in cls])
+        idx = np.flatnonzero(keep)
+        parts["cam"].append(np.full(len(idx), ci))
+        parts["det"].append(idx)
+        parts["xy"].append(xy[idx])
+        parts["cov"].append(cov[idx])
+        parts["cls"].append(cls[idx])
+        parts["score"].append(np.asarray(d.score, dtype=np.float64)[idx])
+        parts["reliable"].append(rel[idx])
     if not parts["cam"]:
         z = np.zeros(0, int)
         return LiftedFrame(z, z, np.zeros((0, 2)), np.zeros((0, 2, 2)), z, np.zeros(0), np.zeros(0, bool))
