@@ -24,7 +24,8 @@ ARG DFINE_COMMIT=c09540b2475cc6eff45b1e1322bbb28eea19bb26
 RUN git clone https://github.com/Peterande/D-FINE.git /opt/D-FINE \
  && git -C /opt/D-FINE checkout ${DFINE_COMMIT} \
  && pip install faster-coco-eval==1.8.1 loguru==0.8.0 calflops==0.3.2 pyyaml==6.0.2 orjson==3.13.0 \
-        pycocotools==2.0.11 onnxslim==0.1.101 onnx==1.17.0 \n        transformers==4.46.3  # imported by calflops (D-FINE profiler)
+        pycocotools==2.0.11 onnxslim==0.1.101 onnx==1.17.0 transformers==4.46.3
+# (transformers is imported by calflops, which D-FINE imports for its profiler)
 
 WORKDIR /workspace/forksafe
 COPY pyproject.toml README.md LICENSE ./
