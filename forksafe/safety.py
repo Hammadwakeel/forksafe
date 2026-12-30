@@ -18,6 +18,12 @@ Fixed definitions (set before any system result was measured):
 * the closest approach of an event is the frame of minimum clearance in [start, end + ttc_max].
 
 ``vehicle_classes`` defaults to Forklift only, as in the design.
+
+Occupant exclusion (fixed on 2026-12-30, before any system result was computed): a person is an *occupant*
+of a vehicle (e.g. its driver) if, summed over the recording, they spend >= ``occupant_min_s`` (3 s) with
+their centre inside that vehicle's footprint while the vehicle moves faster than ``v_min`` and their
+relative speed is < ``occupant_rel_speed`` (0.2 m/s), i.e. they ride along. Occupant pairs are excluded
+from the events; counts before and after the exclusion are both reported.
 """
 
 from __future__ import annotations
@@ -37,6 +43,8 @@ class SafetyRule:
     ttc_max: float = 2.0
     vel_window_s: float = 0.5
     fps: float = 30.0
+    occupant_min_s: float = 3.0
+    occupant_rel_speed: float = 0.2
 
     @property
     def window(self) -> int:
@@ -119,8 +127,11 @@ def conflict_masks(
     ttc = ttc_to_box(P, vp[:, :, None, :] - vf[:, None, :, :], F, half, yaw)
     with np.errstate(invalid="ignore"):
         conflict = (clear <= rule.d_alert) & (speed_f[:, None, :] > rule.v_min) & (ttc < rule.ttc_max)
+        rel = np.linalg.norm(vp[:, :, None, :] - vf[:, None, :, :], axis=-1)
+        riding = (clear <= 0.0) & (speed_f[:, None, :] > rule.v_min) & (rel < rule.occupant_rel_speed)
     conflict &= ~np.isnan(clear) & ~np.isnan(ttc)
-    return {"conflict": conflict, "clearance": clear, "ttc": ttc, "vehicle_speed": speed_f}
+    occupant = riding.sum(axis=0) >= rule.occupant_min_s * rule.fps  # (P, V)
+    return {"conflict": conflict, "clearance": clear, "ttc": ttc, "vehicle_speed": speed_f, "occupant": occupant}
 
 
 def runs(mask: np.ndarray) -> List[Tuple[int, int]]:
@@ -172,6 +183,7 @@ def gt_conflict_events(
     rule: SafetyRule = SafetyRule(),
     vehicle_classes: Sequence[str] = ("Forklift",),
     frame_range: Optional[Tuple[int, int]] = None,
+    exclude_occupants: bool = True,
 ) -> Tuple[List[ConflictEvent], Dict[str, float]]:
     """GT conflict events (design §3.5) and summary statistics."""
     pid, _, pxy = gt.tracks([CLASS_ID["Person"]])
@@ -187,7 +199,12 @@ def gt_conflict_events(
     from .gt import CLASSES
 
     out = conflict_masks(pxy, vxy, half, yaw, rule)
-    events = events_from_masks(out, pid, vid, [CLASSES[c] for c in vcls], rule, frame_range)
+    names = [CLASSES[c] for c in vcls]
+    events_all = events_from_masks(out, pid, vid, names, rule, frame_range)
+    occ_pairs = [(int(pid[p]), int(vid[v])) for p, v in zip(*np.nonzero(out["occupant"]))]
+    if exclude_occupants and occ_pairs:
+        out["conflict"] = out["conflict"] & ~out["occupant"][None]
+    events = events_from_masks(out, pid, vid, names, rule, frame_range) if exclude_occupants else events_all
     lo, hi = frame_range if frame_range else (0, T)
     sp = out["vehicle_speed"][lo:hi]
     stats = {
@@ -199,5 +216,8 @@ def gt_conflict_events(
         "pair_frames_within_d_alert": int(np.nansum(out["clearance"][lo:hi] <= rule.d_alert)),
         "conflict_frames": int(out["conflict"][lo:hi].sum()),
         "events": len(events),
+        "events_before_occupant_rule": len(events_all),
+        "occupant_pairs": occ_pairs,
+        "events_min_clearance_0": sum(1 for e in events if e.min_clearance <= 0.0),
     }
     return events, stats

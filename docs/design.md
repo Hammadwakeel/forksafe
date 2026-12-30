@@ -37,15 +37,28 @@ location, 3D box size and yaw, global object id and visible 2D box per camera
     on it. Detection, geometry, tracking and safety are reported on it as the "cross-scene" row.
   - Secondary, person-only: `MTMC_Tracking_2025/val/Warehouse_016` (12 cameras; Person, Transporter,
     FourierGR1T2 humanoid; no forklifts). Only a person detection / localisation / tracking check.
-- **Limitation (measured from the GT, not a design choice):** every forklift in Warehouse_015 (ids 182, 183)
-  and Warehouse_006 is parked for the whole recording (GT path length 0.0 m). With the §3.5 rule (forklift
+- **Limitation of the 2025 scenes (measured from the GT, not a design choice):** every forklift in
+  Warehouse_015 (ids 182, 183) and the 2025 Warehouse_006 is parked for the whole recording (GT path length 0.0 m). With the §3.5 rule (forklift
   faster than 0.3 m/s) there are therefore **zero forklift conflict events** in both scenes, so no forklift
   event precision/recall/lead time can be measured on this data, and the thresholds are not loosened to
   create events. What these scenes do measure for safety: false alarms of each rule variant while persons
   walk near parked forklifts (49,258 person–forklift pair-frames within 3 m in the W015 train segment).
   The moving vehicles are the Transporter and NovaCarter robots (≤ ~0.5 m/s); conflicts with them under the
   same rule are reported as a separate, clearly labelled "moving-robot events" result, never as forklift
-  events. Covering moving forklifts needs another data source (open item).
+  events. Moving forklifts are covered by the 2026 safety scenes below.
+- *Forklift safety scenes* (`MTMC_Tracking_2026`, same dataset family, CC BY 4.0, moving forklifts up to
+  1.56 m/s; classes Person, Forklift, PalletTruck):
+  - Development: `MTMC_Tracking_2026/val/Warehouse_020` (16 cameras, 60 persons, 9 forklifts): safety and
+    tracking parameters (e.g. k-of-n hysteresis) are chosen here.
+  - Test: `MTMC_Tracking_2026/train/Warehouse_006` (18 cameras, different layout, 52 persons, 8 forklifts;
+    not the same scene as the 2025 Warehouse_006): never trained or tuned on, reported once.
+  - GT forklift events under the unchanged §3.5 rule: 76 (020) and 46 (006). Many have a minimum
+    clearance of 0 m (55 / 22): in the GT, persons and forklifts pass through each other (the simulator
+    has no collision response); the occupant rule of §3.5 finds no drivers among them (counts unchanged).
+  - In these files `cameraMatrix`/`homography` differ from K [R|t]; geometry uses K [R|t], which matched
+    the GT 2D boxes better on the development scene.
+- **All data is synthetic** (Omniverse-rendered digital humans and vehicles). Real-camera generalisation is
+  not measured by any of these scenes.
 
 ## 3. Pipeline
 
@@ -116,7 +129,12 @@ location, 3D box size and yaw, global object id and visible 2D box per camera
   forklift footprint rectangle; causal 0.5 s velocities; TTC = first entry time into the footprint under
   constant velocities. On Warehouse_015/006 the rule yields no forklift events (forklifts parked; see §2), so
   §3.5 metrics there are limited to false alarms per camera-hour; moving-robot (Transporter, NovaCarter)
-  events under the same rule are a separate result.
+  events under the same rule are a separate result. Forklift event P/R/F1 and lead time are measured on the
+  2026 scenes (development 2026_Warehouse_020, test 2026_Warehouse_006; §2).
+- Occupant exclusion (fixed 2026-12-30, before any system result): a person who, in total for at least 3 s,
+  is inside a forklift's footprint while it moves faster than 0.3 m/s with relative speed below 0.2 m/s
+  (i.e. rides along) is that forklift's occupant; the pair is excluded and event counts before and after
+  the exclusion are both reported.
 - The system raises an alert from its own tracks with the same rule plus k-of-n hysteresis
   (k, n chosen on the validation segment) and velocity estimated over 0.5 s.
 - Metrics: event-level precision, recall and F1, alert lead time (seconds before the closest
@@ -134,7 +152,7 @@ location, 3D box size and yaw, global object id and visible 2D box per camera
 | E4 | Distribution | 1, 2, 4 nodes; cameras per node at 10 FPS; alert latency; perf/W |
 | E5 | Localisation | world error (m) per class: homography vs height-corrected vs multi-view |
 | E6 | Tracking | per-camera ByteTrack + naive merge vs BEV tracker; components removed one at a time (ReID, multi-view, OC re-update, two-stage) |
-| E7 | Safety | event P/R/F1, lead time, false alarms/h; rule ablation |
+| E7 | Safety | forklift event P/R/F1 and lead time on 2026_Warehouse_006 (k, n chosen on 2026_Warehouse_020); false alarms/h near parked forklifts on Warehouse_015 and the 2025 Warehouse_006; moving-robot events as a separate row; rule ablation |
 | E8 | Reference | DeepStream 7 on the same engine/streams |
 
 ## 5. Targets (set now, before measurement)

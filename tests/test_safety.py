@@ -85,3 +85,21 @@ def test_dataset_gt_events_forklifts_parked(dataset):
     assert st_r["vehicle_max_speed"] > RULE.v_min and len(ev_r) > 0
     for e in ev_r:
         assert e.start <= e.end and e.min_ttc < RULE.ttc_max
+
+
+def test_rider_is_an_occupant_and_excluded():
+    from forksafe.safety import conflict_masks
+
+    t = np.arange(0, 8, 1 / 30)
+    forklift = np.c_[np.zeros_like(t), -4 + 1.0 * t]
+    rider = forklift + [0.1, 0.2]  # inside the footprint, moving with it
+    walker = np.c_[np.zeros_like(t), np.full_like(t, 5.0)]  # stands in its path
+    T = len(t)
+    out = conflict_masks(
+        np.stack([rider, walker], axis=1),
+        forklift[:, None, :],
+        np.tile([0.6, 1.15], (T, 1, 1)),
+        np.zeros((T, 1)),
+        RULE,
+    )
+    assert out["occupant"][:, 0].tolist() == [True, False]

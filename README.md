@@ -25,6 +25,13 @@ parked forklifts; a data source with moving forklifts is needed for event recall
 Moving-robot events (same rule, vehicle = Transporter or NovaCarter, ≤ 0.5 m/s) are kept as a separate,
 clearly labelled result: 65 / 32 / 26 events in train / val / test (`results/gt_events_transporter-novacarter.json`).
 
+Forklift safety scenes with **moving** forklifts (MTMC_Tracking_2026, CC BY 4.0): development
+2026_Warehouse_020 (16 cameras; 76 GT forklift events under the unchanged rule) and test 2026_Warehouse_006
+(18 cameras, different layout; 46 events, never trained or tuned on). The parked-forklift limitation above
+applies to the 2025 scenes only. A pre-registered occupant (driver) exclusion rule finds no occupants in
+either scene (counts unchanged). **All scenes are synthetic** (Omniverse); real-camera performance is not
+measured here.
+
 Cross-scene tests (test only, no training or tuning): Warehouse_006 (primary; 10 cameras, all 4 classes)
 and Warehouse_016 (person-only check; 12 cameras, no forklifts).
 
