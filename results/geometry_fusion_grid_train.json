@@ -1,0 +1,1010 @@
+[
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.05,
+    "huber_k": 1.0,
+    "class": "Forklift",
+    "mean": 0.2294329854134874
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.05,
+    "huber_k": 1.0,
+    "class": "NovaCarter",
+    "mean": 0.1934569432590331
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.05,
+    "huber_k": 1.0,
+    "class": "Transporter",
+    "mean": 0.1469381449253193
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.05,
+    "huber_k": 1.0,
+    "class": "Person",
+    "mean": 0.07538357401150815
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.05,
+    "huber_k": 2.0,
+    "class": "Forklift",
+    "mean": 0.2523508355967215
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.05,
+    "huber_k": 2.0,
+    "class": "NovaCarter",
+    "mean": 0.1903226009288237
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.05,
+    "huber_k": 2.0,
+    "class": "Transporter",
+    "mean": 0.1434812244596857
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.05,
+    "huber_k": 2.0,
+    "class": "Person",
+    "mean": 0.07794323201412352
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.05,
+    "huber_k": 4.0,
+    "class": "Forklift",
+    "mean": 0.293353357056936
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.05,
+    "huber_k": 4.0,
+    "class": "NovaCarter",
+    "mean": 0.18015895813138855
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.05,
+    "huber_k": 4.0,
+    "class": "Transporter",
+    "mean": 0.1438825109309479
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.05,
+    "huber_k": 4.0,
+    "class": "Person",
+    "mean": 0.08782406354660793
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.15,
+    "huber_k": 1.0,
+    "class": "Forklift",
+    "mean": 0.16564608989753893
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.15,
+    "huber_k": 1.0,
+    "class": "NovaCarter",
+    "mean": 0.24140704544959274
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.15,
+    "huber_k": 1.0,
+    "class": "Transporter",
+    "mean": 0.13004504847001833
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.15,
+    "huber_k": 1.0,
+    "class": "Person",
+    "mean": 0.11984782994926907
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.15,
+    "huber_k": 2.0,
+    "class": "Forklift",
+    "mean": 0.2303470731102855
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.15,
+    "huber_k": 2.0,
+    "class": "NovaCarter",
+    "mean": 0.23244817714411278
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.15,
+    "huber_k": 2.0,
+    "class": "Transporter",
+    "mean": 0.13099626132868628
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.15,
+    "huber_k": 2.0,
+    "class": "Person",
+    "mean": 0.13037640708160494
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.15,
+    "huber_k": 4.0,
+    "class": "Forklift",
+    "mean": 0.2555014008551041
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.15,
+    "huber_k": 4.0,
+    "class": "NovaCarter",
+    "mean": 0.22788189315764218
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.15,
+    "huber_k": 4.0,
+    "class": "Transporter",
+    "mean": 0.13335276586633904
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.15,
+    "huber_k": 4.0,
+    "class": "Person",
+    "mean": 0.1620035130158265
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.3,
+    "huber_k": 1.0,
+    "class": "Forklift",
+    "mean": 0.18511032812035916
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.3,
+    "huber_k": 1.0,
+    "class": "NovaCarter",
+    "mean": 0.2510180148861961
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.3,
+    "huber_k": 1.0,
+    "class": "Transporter",
+    "mean": 0.12894398440413596
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.3,
+    "huber_k": 1.0,
+    "class": "Person",
+    "mean": 0.16233281923376378
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.3,
+    "huber_k": 2.0,
+    "class": "Forklift",
+    "mean": 0.217968390637752
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.3,
+    "huber_k": 2.0,
+    "class": "NovaCarter",
+    "mean": 0.2511494752542969
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.3,
+    "huber_k": 2.0,
+    "class": "Transporter",
+    "mean": 0.13285309367884815
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.3,
+    "huber_k": 2.0,
+    "class": "Person",
+    "mean": 0.19422688377284567
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.3,
+    "huber_k": 4.0,
+    "class": "Forklift",
+    "mean": 0.220088234380508
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.3,
+    "huber_k": 4.0,
+    "class": "NovaCarter",
+    "mean": 0.25273453566273474
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.3,
+    "huber_k": 4.0,
+    "class": "Transporter",
+    "mean": 0.13288658991108354
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.3,
+    "huber_k": 4.0,
+    "class": "Person",
+    "mean": 0.2605446401957671
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.6,
+    "huber_k": 1.0,
+    "class": "Forklift",
+    "mean": 0.20639381459346756
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.6,
+    "huber_k": 1.0,
+    "class": "NovaCarter",
+    "mean": 0.26055681348271104
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.6,
+    "huber_k": 1.0,
+    "class": "Transporter",
+    "mean": 0.13310966939695926
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.6,
+    "huber_k": 1.0,
+    "class": "Person",
+    "mean": 0.22428957774638278
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.6,
+    "huber_k": 2.0,
+    "class": "Forklift",
+    "mean": 0.21119569292045
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.6,
+    "huber_k": 2.0,
+    "class": "NovaCarter",
+    "mean": 0.2627523380586267
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.6,
+    "huber_k": 2.0,
+    "class": "Transporter",
+    "mean": 0.1331395134612919
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.6,
+    "huber_k": 2.0,
+    "class": "Person",
+    "mean": 0.29242894839693867
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.6,
+    "huber_k": 4.0,
+    "class": "Forklift",
+    "mean": 0.21119569292045
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.6,
+    "huber_k": 4.0,
+    "class": "NovaCarter",
+    "mean": 0.2627523380586267
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.6,
+    "huber_k": 4.0,
+    "class": "Transporter",
+    "mean": 0.1331395134612919
+  },
+  {
+    "px_sigma_frac": 0.02,
+    "model_sigma": 0.6,
+    "huber_k": 4.0,
+    "class": "Person",
+    "mean": 0.4048156582034403
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.05,
+    "huber_k": 1.0,
+    "class": "Forklift",
+    "mean": 0.3306327417362381
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.05,
+    "huber_k": 1.0,
+    "class": "NovaCarter",
+    "mean": 0.16833704271567665
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.05,
+    "huber_k": 1.0,
+    "class": "Transporter",
+    "mean": 0.1582673786610369
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.05,
+    "huber_k": 1.0,
+    "class": "Person",
+    "mean": 0.07316020399353089
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.05,
+    "huber_k": 2.0,
+    "class": "Forklift",
+    "mean": 0.3431592574946619
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.05,
+    "huber_k": 2.0,
+    "class": "NovaCarter",
+    "mean": 0.16341604264805223
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.05,
+    "huber_k": 2.0,
+    "class": "Transporter",
+    "mean": 0.15771090362953838
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.05,
+    "huber_k": 2.0,
+    "class": "Person",
+    "mean": 0.08187924168081838
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.05,
+    "huber_k": 4.0,
+    "class": "Forklift",
+    "mean": 0.3305894997200972
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.05,
+    "huber_k": 4.0,
+    "class": "NovaCarter",
+    "mean": 0.15175563813709372
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.05,
+    "huber_k": 4.0,
+    "class": "Transporter",
+    "mean": 0.16341010478744245
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.05,
+    "huber_k": 4.0,
+    "class": "Person",
+    "mean": 0.09655814578669072
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.15,
+    "huber_k": 1.0,
+    "class": "Forklift",
+    "mean": 0.24883661666696744
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.15,
+    "huber_k": 1.0,
+    "class": "NovaCarter",
+    "mean": 0.23531647975114214
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.15,
+    "huber_k": 1.0,
+    "class": "Transporter",
+    "mean": 0.13475653559379674
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.15,
+    "huber_k": 1.0,
+    "class": "Person",
+    "mean": 0.0927118998336563
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.15,
+    "huber_k": 2.0,
+    "class": "Forklift",
+    "mean": 0.2969396366090272
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.15,
+    "huber_k": 2.0,
+    "class": "NovaCarter",
+    "mean": 0.22396225036015827
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.15,
+    "huber_k": 2.0,
+    "class": "Transporter",
+    "mean": 0.13478536715930897
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.15,
+    "huber_k": 2.0,
+    "class": "Person",
+    "mean": 0.10979554646526678
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.15,
+    "huber_k": 4.0,
+    "class": "Forklift",
+    "mean": 0.3158266842147454
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.15,
+    "huber_k": 4.0,
+    "class": "NovaCarter",
+    "mean": 0.22062827566783655
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.15,
+    "huber_k": 4.0,
+    "class": "Transporter",
+    "mean": 0.13766980567971085
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.15,
+    "huber_k": 4.0,
+    "class": "Person",
+    "mean": 0.141568414709338
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.3,
+    "huber_k": 1.0,
+    "class": "Forklift",
+    "mean": 0.24860464565657328
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.3,
+    "huber_k": 1.0,
+    "class": "NovaCarter",
+    "mean": 0.24838241654501647
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.3,
+    "huber_k": 1.0,
+    "class": "Transporter",
+    "mean": 0.12996179836782873
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.3,
+    "huber_k": 1.0,
+    "class": "Person",
+    "mean": 0.13857610147861127
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.3,
+    "huber_k": 2.0,
+    "class": "Forklift",
+    "mean": 0.2725187476665662
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.3,
+    "huber_k": 2.0,
+    "class": "NovaCarter",
+    "mean": 0.24886795732719488
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.3,
+    "huber_k": 2.0,
+    "class": "Transporter",
+    "mean": 0.13398377828111913
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.3,
+    "huber_k": 2.0,
+    "class": "Person",
+    "mean": 0.17239102598410436
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.3,
+    "huber_k": 4.0,
+    "class": "Forklift",
+    "mean": 0.2725187476665662
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.3,
+    "huber_k": 4.0,
+    "class": "NovaCarter",
+    "mean": 0.25054066335546976
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.3,
+    "huber_k": 4.0,
+    "class": "Transporter",
+    "mean": 0.1340173821680026
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.3,
+    "huber_k": 4.0,
+    "class": "Person",
+    "mean": 0.2322864183371993
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.6,
+    "huber_k": 1.0,
+    "class": "Forklift",
+    "mean": 0.2268156909029726
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.6,
+    "huber_k": 1.0,
+    "class": "NovaCarter",
+    "mean": 0.2599637599624557
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.6,
+    "huber_k": 1.0,
+    "class": "Transporter",
+    "mean": 0.1333916318658013
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.6,
+    "huber_k": 1.0,
+    "class": "Person",
+    "mean": 0.20620409431766856
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.6,
+    "huber_k": 2.0,
+    "class": "Forklift",
+    "mean": 0.22754939231667606
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.6,
+    "huber_k": 2.0,
+    "class": "NovaCarter",
+    "mean": 0.2621821538225066
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.6,
+    "huber_k": 2.0,
+    "class": "Transporter",
+    "mean": 0.13342256796122356
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.6,
+    "huber_k": 2.0,
+    "class": "Person",
+    "mean": 0.27485839140828805
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.6,
+    "huber_k": 4.0,
+    "class": "Forklift",
+    "mean": 0.22754939231667606
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.6,
+    "huber_k": 4.0,
+    "class": "NovaCarter",
+    "mean": 0.2621821538225066
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.6,
+    "huber_k": 4.0,
+    "class": "Transporter",
+    "mean": 0.13342256796122356
+  },
+  {
+    "px_sigma_frac": 0.05,
+    "model_sigma": 0.6,
+    "huber_k": 4.0,
+    "class": "Person",
+    "mean": 0.3774601467115542
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.05,
+    "huber_k": 1.0,
+    "class": "Forklift",
+    "mean": 0.36010243725879004
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.05,
+    "huber_k": 1.0,
+    "class": "NovaCarter",
+    "mean": 0.1250269874493669
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.05,
+    "huber_k": 1.0,
+    "class": "Transporter",
+    "mean": 0.17272589145847458
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.05,
+    "huber_k": 1.0,
+    "class": "Person",
+    "mean": 0.08446395320724245
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.05,
+    "huber_k": 2.0,
+    "class": "Forklift",
+    "mean": 0.3297277601964305
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.05,
+    "huber_k": 2.0,
+    "class": "NovaCarter",
+    "mean": 0.11906416778072801
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.05,
+    "huber_k": 2.0,
+    "class": "Transporter",
+    "mean": 0.17982940219039972
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.05,
+    "huber_k": 2.0,
+    "class": "Person",
+    "mean": 0.09629057251649148
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.05,
+    "huber_k": 4.0,
+    "class": "Forklift",
+    "mean": 0.3421573937887567
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.05,
+    "huber_k": 4.0,
+    "class": "NovaCarter",
+    "mean": 0.11418718963984108
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.05,
+    "huber_k": 4.0,
+    "class": "Transporter",
+    "mean": 0.19257137936969995
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.05,
+    "huber_k": 4.0,
+    "class": "Person",
+    "mean": 0.11341633450840906
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.15,
+    "huber_k": 1.0,
+    "class": "Forklift",
+    "mean": 0.3235813128143867
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.15,
+    "huber_k": 1.0,
+    "class": "NovaCarter",
+    "mean": 0.2010450332576342
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.15,
+    "huber_k": 1.0,
+    "class": "Transporter",
+    "mean": 0.14266214689382828
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.15,
+    "huber_k": 1.0,
+    "class": "Person",
+    "mean": 0.08574132523700498
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.15,
+    "huber_k": 2.0,
+    "class": "Forklift",
+    "mean": 0.3330284762256366
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.15,
+    "huber_k": 2.0,
+    "class": "NovaCarter",
+    "mean": 0.18325708924232173
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.15,
+    "huber_k": 2.0,
+    "class": "Transporter",
+    "mean": 0.14628330628755257
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.15,
+    "huber_k": 2.0,
+    "class": "Person",
+    "mean": 0.10424705987302672
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.15,
+    "huber_k": 4.0,
+    "class": "Forklift",
+    "mean": 0.3341645498036678
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.15,
+    "huber_k": 4.0,
+    "class": "NovaCarter",
+    "mean": 0.18396501576623658
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.15,
+    "huber_k": 4.0,
+    "class": "Transporter",
+    "mean": 0.15149894429881802
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.15,
+    "huber_k": 4.0,
+    "class": "Person",
+    "mean": 0.13112385239032878
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.3,
+    "huber_k": 1.0,
+    "class": "Forklift",
+    "mean": 0.2969396366090272
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.3,
+    "huber_k": 1.0,
+    "class": "NovaCarter",
+    "mean": 0.22897171023380233
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.3,
+    "huber_k": 1.0,
+    "class": "Transporter",
+    "mean": 0.13363097195230556
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.3,
+    "huber_k": 1.0,
+    "class": "Person",
+    "mean": 0.11082213364633252
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.3,
+    "huber_k": 2.0,
+    "class": "Forklift",
+    "mean": 0.3158266842147454
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.3,
+    "huber_k": 2.0,
+    "class": "NovaCarter",
+    "mean": 0.2280907217321611
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.3,
+    "huber_k": 2.0,
+    "class": "Transporter",
+    "mean": 0.1383351902909618
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.3,
+    "huber_k": 2.0,
+    "class": "Person",
+    "mean": 0.14280551690074525
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.3,
+    "huber_k": 4.0,
+    "class": "Forklift",
+    "mean": 0.3158266842147454
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.3,
+    "huber_k": 4.0,
+    "class": "NovaCarter",
+    "mean": 0.2303881190975752
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.3,
+    "huber_k": 4.0,
+    "class": "Transporter",
+    "mean": 0.13836810454548915
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.3,
+    "huber_k": 4.0,
+    "class": "Person",
+    "mean": 0.1891351926997683
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.6,
+    "huber_k": 1.0,
+    "class": "Forklift",
+    "mean": 0.2725187476665662
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.6,
+    "huber_k": 1.0,
+    "class": "NovaCarter",
+    "mean": 0.25300090883841925
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.6,
+    "huber_k": 1.0,
+    "class": "Transporter",
+    "mean": 0.13452165171593816
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.6,
+    "huber_k": 1.0,
+    "class": "Person",
+    "mean": 0.17361694248582696
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.6,
+    "huber_k": 2.0,
+    "class": "Forklift",
+    "mean": 0.2725187476665662
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.6,
+    "huber_k": 2.0,
+    "class": "NovaCarter",
+    "mean": 0.25534280791069097
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.6,
+    "huber_k": 2.0,
+    "class": "Transporter",
+    "mean": 0.13455595297260048
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.6,
+    "huber_k": 2.0,
+    "class": "Person",
+    "mean": 0.23356175106414348
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.6,
+    "huber_k": 4.0,
+    "class": "Forklift",
+    "mean": 0.2725187476665662
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.6,
+    "huber_k": 4.0,
+    "class": "NovaCarter",
+    "mean": 0.25534280791069097
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.6,
+    "huber_k": 4.0,
+    "class": "Transporter",
+    "mean": 0.13455595297260048
+  },
+  {
+    "px_sigma_frac": 0.1,
+    "model_sigma": 0.6,
+    "huber_k": 4.0,
+    "class": "Person",
+    "mean": 0.3093662557441657
+  }
+]

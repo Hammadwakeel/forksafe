@@ -1,0 +1,31 @@
+# weights / engines (TensorRT engines are device specific; build them on the Jetson)
+*.pt
+*.pth
+*.onnx
+*.engine
+*.trt
+*.cache
+models/
+weights/
+# dataset files, extracted frames, caches (NVIDIA PhysicalAI-SmartSpaces, CC BY 4.0: never committed)
+data/
+videos/
+*.mp4
+ground_truth.json
+calibration.json
+# run outputs
+runs/
+logs/
+# secrets and local configs (Jetson hosts live in configs/local.yaml)
+.env
+.env.*
+configs/local*.yaml
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/

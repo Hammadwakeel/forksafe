@@ -1,0 +1,53 @@
+{
+  "rule": {
+    "d_alert": 3.0,
+    "v_min": 0.3,
+    "ttc_max": 2.0,
+    "vel_window_s": 0.5,
+    "fps": 30.0
+  },
+  "vehicle_classes": [
+    "Forklift"
+  ],
+  "splits": {
+    "train": {
+      "stats": {
+        "frames": 4500,
+        "persons": 73,
+        "vehicles": 2,
+        "vehicle_moving_frac": 0.0,
+        "vehicle_max_speed": 0.0,
+        "pair_frames_within_d_alert": 49258,
+        "conflict_frames": 0,
+        "events": 0
+      },
+      "events": []
+    },
+    "val": {
+      "stats": {
+        "frames": 900,
+        "persons": 73,
+        "vehicles": 2,
+        "vehicle_moving_frac": 0.0,
+        "vehicle_max_speed": 0.0,
+        "pair_frames_within_d_alert": 11749,
+        "conflict_frames": 0,
+        "events": 0
+      },
+      "events": []
+    },
+    "test": {
+      "stats": {
+        "frames": 3600,
+        "persons": 73,
+        "vehicles": 2,
+        "vehicle_moving_frac": 0.0,
+        "vehicle_max_speed": 0.0,
+        "pair_frames_within_d_alert": 42994,
+        "conflict_frames": 0,
+        "events": 0
+      },
+      "events": []
+    }
+  }
+}

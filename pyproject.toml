@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forksafe"
+version = "0.1.0"
+description = "Multi-camera forklift-pedestrian safety analytics in world coordinates on NVIDIA Jetson Orin Nano"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Hammad Wakeel"}]
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy", "pyyaml", "orjson"]
+
+[project.optional-dependencies]
+# Frame extraction / data preparation. On Jetson OpenCV and TensorRT come from the container image.
+vision = ["opencv-python-headless"]
+# COCO AP evaluation of the detector.
+eval = ["pycocotools"]
+# trackeval (MIT, numpy-2 compatible fork) is only used to cross-check the in-package HOTA/IDF1 code.
+test = ["pytest", "ruff", "trackeval", "pycocotools"]
+
+[project.scripts]
+forksafe = "forksafe.cli:main"
+
+[tool.setuptools]
+packages = ["forksafe", "forksafe.metrics"]
+
+[tool.setuptools.package-data]
+forksafe = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["UP006", "UP007", "UP035", "UP045", "B905"]

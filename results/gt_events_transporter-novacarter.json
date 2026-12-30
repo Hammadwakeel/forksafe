@@ -1,0 +1,1287 @@
+{
+  "rule": {
+    "d_alert": 3.0,
+    "v_min": 0.3,
+    "ttc_max": 2.0,
+    "vel_window_s": 0.5,
+    "fps": 30.0
+  },
+  "vehicle_classes": [
+    "Transporter",
+    "NovaCarter"
+  ],
+  "splits": {
+    "train": {
+      "stats": {
+        "frames": 4500,
+        "persons": 73,
+        "vehicles": 2,
+        "vehicle_moving_frac": 0.48188888888888887,
+        "vehicle_max_speed": 0.5017917945558859,
+        "pair_frames_within_d_alert": 43351,
+        "conflict_frames": 855,
+        "events": 65
+      },
+      "events": [
+        {
+          "person_id": 200,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 238,
+          "end": 242,
+          "closest_frame": 283,
+          "min_clearance": 0.0,
+          "min_ttc": 0.06267114535260968
+        },
+        {
+          "person_id": 234,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 259,
+          "end": 275,
+          "closest_frame": 305,
+          "min_clearance": 0.9030441775460698,
+          "min_ttc": 0.9611636073408352
+        },
+        {
+          "person_id": 235,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 259,
+          "end": 259,
+          "closest_frame": 319,
+          "min_clearance": 0.5894954215244828,
+          "min_ttc": 1.748806262249519
+        },
+        {
+          "person_id": 200,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 262,
+          "end": 275,
+          "closest_frame": 283,
+          "min_clearance": 0.0,
+          "min_ttc": 0.1776293395559917
+        },
+        {
+          "person_id": 200,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 282,
+          "end": 289,
+          "closest_frame": 283,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 235,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 287,
+          "end": 300,
+          "closest_frame": 346,
+          "min_clearance": 0.4331734809998516,
+          "min_ttc": 0.9466374544465244
+        },
+        {
+          "person_id": 9,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 312,
+          "end": 328,
+          "closest_frame": 340,
+          "min_clearance": 0.0,
+          "min_ttc": 0.2384837825385916
+        },
+        {
+          "person_id": 9,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 340,
+          "end": 340,
+          "closest_frame": 340,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 15,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 431,
+          "end": 433,
+          "closest_frame": 455,
+          "min_clearance": 0.002670725359877113,
+          "min_ttc": 1.3041098939189582
+        },
+        {
+          "person_id": 15,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 445,
+          "end": 455,
+          "closest_frame": 455,
+          "min_clearance": 0.002670725359877113,
+          "min_ttc": 0.0018426722754954733
+        },
+        {
+          "person_id": 193,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 448,
+          "end": 455,
+          "closest_frame": 500,
+          "min_clearance": 0.3038119594893012,
+          "min_ttc": 1.6517035968642888
+        },
+        {
+          "person_id": 193,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 473,
+          "end": 488,
+          "closest_frame": 500,
+          "min_clearance": 0.3038119594893012,
+          "min_ttc": 0.5717714035211653
+        },
+        {
+          "person_id": 194,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 498,
+          "end": 512,
+          "closest_frame": 572,
+          "min_clearance": 0.9314898418595414,
+          "min_ttc": 1.1851151092674386
+        },
+        {
+          "person_id": 193,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 499,
+          "end": 500,
+          "closest_frame": 500,
+          "min_clearance": 0.3038119594893012,
+          "min_ttc": 0.6018281894889541
+        },
+        {
+          "person_id": 235,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 568,
+          "end": 574,
+          "closest_frame": 627,
+          "min_clearance": 0.0634266103014701,
+          "min_ttc": 1.4152852090887205
+        },
+        {
+          "person_id": 235,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 580,
+          "end": 580,
+          "closest_frame": 627,
+          "min_clearance": 0.0634266103014701,
+          "min_ttc": 1.8574983095413466
+        },
+        {
+          "person_id": 235,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 584,
+          "end": 587,
+          "closest_frame": 627,
+          "min_clearance": 0.0634266103014701,
+          "min_ttc": 1.613915696056858
+        },
+        {
+          "person_id": 235,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 589,
+          "end": 589,
+          "closest_frame": 627,
+          "min_clearance": 0.0634266103014701,
+          "min_ttc": 1.8706935154745774
+        },
+        {
+          "person_id": 236,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 594,
+          "end": 602,
+          "closest_frame": 618,
+          "min_clearance": 0.0,
+          "min_ttc": 0.1640788816229236
+        },
+        {
+          "person_id": 236,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 604,
+          "end": 604,
+          "closest_frame": 618,
+          "min_clearance": 0.0,
+          "min_ttc": 0.25546735462205944
+        },
+        {
+          "person_id": 236,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 623,
+          "end": 659,
+          "closest_frame": 623,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 231,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 681,
+          "end": 696,
+          "closest_frame": 754,
+          "min_clearance": 0.0,
+          "min_ttc": 0.44991969984001084
+        },
+        {
+          "person_id": 231,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 791,
+          "end": 819,
+          "closest_frame": 791,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 11,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 885,
+          "end": 900,
+          "closest_frame": 930,
+          "min_clearance": 0.0,
+          "min_ttc": 0.8142760145874643
+        },
+        {
+          "person_id": 218,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 887,
+          "end": 893,
+          "closest_frame": 928,
+          "min_clearance": 1.0354460136397752,
+          "min_ttc": 1.753439386177944
+        },
+        {
+          "person_id": 11,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 903,
+          "end": 930,
+          "closest_frame": 930,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 218,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 927,
+          "end": 927,
+          "closest_frame": 928,
+          "min_clearance": 1.0354460136397752,
+          "min_ttc": 1.1248899087324584
+        },
+        {
+          "person_id": 11,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 939,
+          "end": 947,
+          "closest_frame": 939,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 202,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 1128,
+          "end": 1141,
+          "closest_frame": 1201,
+          "min_clearance": 0.7088766279575839,
+          "min_ttc": 1.1920845905199027
+        },
+        {
+          "person_id": 202,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 1165,
+          "end": 1169,
+          "closest_frame": 1229,
+          "min_clearance": 0.5140433606265075,
+          "min_ttc": 1.4001094097252307
+        },
+        {
+          "person_id": 168,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 1670,
+          "end": 1673,
+          "closest_frame": 1733,
+          "min_clearance": 0.6728129797758673,
+          "min_ttc": 0.8878498839777008
+        },
+        {
+          "person_id": 168,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 1685,
+          "end": 1685,
+          "closest_frame": 1745,
+          "min_clearance": 0.5604783917798989,
+          "min_ttc": 1.863852823311973
+        },
+        {
+          "person_id": 180,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 1770,
+          "end": 1781,
+          "closest_frame": 1841,
+          "min_clearance": 0.31495952714011555,
+          "min_ttc": 1.5224778108541532
+        },
+        {
+          "person_id": 174,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 2073,
+          "end": 2106,
+          "closest_frame": 2114,
+          "min_clearance": 0.0,
+          "min_ttc": 0.2842037008519206
+        },
+        {
+          "person_id": 1,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 2523,
+          "end": 2535,
+          "closest_frame": 2568,
+          "min_clearance": 0.0,
+          "min_ttc": 0.9663652063484279
+        },
+        {
+          "person_id": 1,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 2562,
+          "end": 2568,
+          "closest_frame": 2568,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 177,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 2870,
+          "end": 2873,
+          "closest_frame": 2909,
+          "min_clearance": 1.1816899875340403,
+          "min_ttc": 1.8937893510766906
+        },
+        {
+          "person_id": 234,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 2956,
+          "end": 2967,
+          "closest_frame": 3012,
+          "min_clearance": 0.0,
+          "min_ttc": 1.6201033376353953
+        },
+        {
+          "person_id": 12,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3014,
+          "end": 3067,
+          "closest_frame": 3030,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 234,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3014,
+          "end": 3034,
+          "closest_frame": 3014,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 177,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3046,
+          "end": 3067,
+          "closest_frame": 3115,
+          "min_clearance": 0.0,
+          "min_ttc": 0.9777225200689604
+        },
+        {
+          "person_id": 13,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3056,
+          "end": 3067,
+          "closest_frame": 3109,
+          "min_clearance": 0.0,
+          "min_ttc": 1.2833262737345574
+        },
+        {
+          "person_id": 12,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3078,
+          "end": 3094,
+          "closest_frame": 3078,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 13,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3078,
+          "end": 3094,
+          "closest_frame": 3109,
+          "min_clearance": 0.0,
+          "min_ttc": 0.5698215050317906
+        },
+        {
+          "person_id": 177,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3078,
+          "end": 3093,
+          "closest_frame": 3115,
+          "min_clearance": 0.0,
+          "min_ttc": 0.35333352756733627
+        },
+        {
+          "person_id": 12,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3100,
+          "end": 3137,
+          "closest_frame": 3100,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 13,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3100,
+          "end": 3114,
+          "closest_frame": 3109,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 177,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3103,
+          "end": 3117,
+          "closest_frame": 3115,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 202,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3122,
+          "end": 3178,
+          "closest_frame": 3178,
+          "min_clearance": 0.011463787393124591,
+          "min_ttc": 0.342520724186216
+        },
+        {
+          "person_id": 238,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 3125,
+          "end": 3125,
+          "closest_frame": 3165,
+          "min_clearance": 0.9034625012270854,
+          "min_ttc": 1.8778280546760178
+        },
+        {
+          "person_id": 202,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3248,
+          "end": 3254,
+          "closest_frame": 3250,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 234,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3265,
+          "end": 3266,
+          "closest_frame": 3326,
+          "min_clearance": 0.2474203292305277,
+          "min_ttc": 1.8569026890358067
+        },
+        {
+          "person_id": 234,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3269,
+          "end": 3269,
+          "closest_frame": 3329,
+          "min_clearance": 0.19201843151451936,
+          "min_ttc": 1.9780965508410244
+        },
+        {
+          "person_id": 234,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3271,
+          "end": 3277,
+          "closest_frame": 3332,
+          "min_clearance": 0.173645674469931,
+          "min_ttc": 1.326797379467009
+        },
+        {
+          "person_id": 234,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3298,
+          "end": 3313,
+          "closest_frame": 3332,
+          "min_clearance": 0.173645674469931,
+          "min_ttc": 0.8142069567469218
+        },
+        {
+          "person_id": 175,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3688,
+          "end": 3691,
+          "closest_frame": 3751,
+          "min_clearance": 0.11286667247839366,
+          "min_ttc": 1.5320099245862981
+        },
+        {
+          "person_id": 180,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 3698,
+          "end": 3705,
+          "closest_frame": 3751,
+          "min_clearance": 1.4348601908777652,
+          "min_ttc": 1.2086827387567887
+        },
+        {
+          "person_id": 175,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3706,
+          "end": 3715,
+          "closest_frame": 3756,
+          "min_clearance": 0.0,
+          "min_ttc": 0.9701109703360553
+        },
+        {
+          "person_id": 175,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3722,
+          "end": 3731,
+          "closest_frame": 3756,
+          "min_clearance": 0.0,
+          "min_ttc": 0.433897905138084
+        },
+        {
+          "person_id": 175,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3742,
+          "end": 3756,
+          "closest_frame": 3756,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 180,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 3831,
+          "end": 3831,
+          "closest_frame": 3850,
+          "min_clearance": 0.08594523969249794,
+          "min_ttc": 1.7424377347131377
+        },
+        {
+          "person_id": 169,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3872,
+          "end": 3904,
+          "closest_frame": 3948,
+          "min_clearance": 0.0,
+          "min_ttc": 1.07746805749746
+        },
+        {
+          "person_id": 169,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 3913,
+          "end": 3939,
+          "closest_frame": 3948,
+          "min_clearance": 0.0,
+          "min_ttc": 0.07730822951851529
+        },
+        {
+          "person_id": 238,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 4127,
+          "end": 4130,
+          "closest_frame": 4190,
+          "min_clearance": 0.5385555043799395,
+          "min_ttc": 1.9709337233905606
+        },
+        {
+          "person_id": 238,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 4133,
+          "end": 4153,
+          "closest_frame": 4213,
+          "min_clearance": 0.3621296704190376,
+          "min_ttc": 1.5584288111024918
+        }
+      ]
+    },
+    "val": {
+      "stats": {
+        "frames": 900,
+        "persons": 73,
+        "vehicles": 2,
+        "vehicle_moving_frac": 0.6933333333333334,
+        "vehicle_max_speed": 0.5002041809959392,
+        "pair_frames_within_d_alert": 11955,
+        "conflict_frames": 665,
+        "events": 32
+      },
+      "events": [
+        {
+          "person_id": 17,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4605,
+          "end": 4605,
+          "closest_frame": 4646,
+          "min_clearance": 0.0,
+          "min_ttc": 1.8989370869713167
+        },
+        {
+          "person_id": 17,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4629,
+          "end": 4722,
+          "closest_frame": 4646,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 192,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 4630,
+          "end": 4633,
+          "closest_frame": 4642,
+          "min_clearance": 1.051500421908086,
+          "min_ttc": 1.4503193925441202
+        },
+        {
+          "person_id": 168,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4650,
+          "end": 4665,
+          "closest_frame": 4685,
+          "min_clearance": 0.0,
+          "min_ttc": 0.651561810285057
+        },
+        {
+          "person_id": 168,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4667,
+          "end": 4690,
+          "closest_frame": 4685,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 191,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4693,
+          "end": 4722,
+          "closest_frame": 4780,
+          "min_clearance": 0.015194341180121695,
+          "min_ttc": 1.3347678628643609
+        },
+        {
+          "person_id": 17,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4730,
+          "end": 4745,
+          "closest_frame": 4730,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 174,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4740,
+          "end": 4747,
+          "closest_frame": 4807,
+          "min_clearance": 0.02771310577293351,
+          "min_ttc": 1.6709352222187996
+        },
+        {
+          "person_id": 191,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4742,
+          "end": 4762,
+          "closest_frame": 4811,
+          "min_clearance": 8.805856411608914e-06,
+          "min_ttc": 0.48413300309052176
+        },
+        {
+          "person_id": 168,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4744,
+          "end": 4784,
+          "closest_frame": 4768,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 174,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4750,
+          "end": 4792,
+          "closest_frame": 4809,
+          "min_clearance": 0.0,
+          "min_ttc": 0.5209991886861708
+        },
+        {
+          "person_id": 186,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 4763,
+          "end": 4770,
+          "closest_frame": 4830,
+          "min_clearance": 0.5277287733328664,
+          "min_ttc": 1.7289263821652223
+        },
+        {
+          "person_id": 186,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 4775,
+          "end": 4776,
+          "closest_frame": 4836,
+          "min_clearance": 0.4917300021154113,
+          "min_ttc": 1.9804756087800874
+        },
+        {
+          "person_id": 177,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4782,
+          "end": 4782,
+          "closest_frame": 4842,
+          "min_clearance": 0.1471738169327899,
+          "min_ttc": 1.9720505842079918
+        },
+        {
+          "person_id": 174,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4804,
+          "end": 4831,
+          "closest_frame": 4809,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 177,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4804,
+          "end": 4831,
+          "closest_frame": 4891,
+          "min_clearance": 0.06952001241027972,
+          "min_ttc": 0.6143333907822226
+        },
+        {
+          "person_id": 191,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4804,
+          "end": 4821,
+          "closest_frame": 4856,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0001512261218820815
+        },
+        {
+          "person_id": 192,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 4804,
+          "end": 4804,
+          "closest_frame": 4856,
+          "min_clearance": 0.3728690512795804,
+          "min_ttc": 1.8873751435622952
+        },
+        {
+          "person_id": 168,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4823,
+          "end": 4831,
+          "closest_frame": 4849,
+          "min_clearance": 0.0,
+          "min_ttc": 0.38770624758260713
+        },
+        {
+          "person_id": 168,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4838,
+          "end": 4923,
+          "closest_frame": 4849,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 174,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4838,
+          "end": 4910,
+          "closest_frame": 4838,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 177,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4838,
+          "end": 4848,
+          "closest_frame": 4895,
+          "min_clearance": 0.0,
+          "min_ttc": 0.8146391643809173
+        },
+        {
+          "person_id": 191,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4840,
+          "end": 4848,
+          "closest_frame": 4856,
+          "min_clearance": 0.0,
+          "min_ttc": 0.2277087787818678
+        },
+        {
+          "person_id": 191,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4855,
+          "end": 4870,
+          "closest_frame": 4856,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 177,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4883,
+          "end": 4910,
+          "closest_frame": 4895,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 16,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4892,
+          "end": 4914,
+          "closest_frame": 4931,
+          "min_clearance": 0.3761116024839419,
+          "min_ttc": 0.5056234972967797
+        },
+        {
+          "person_id": 186,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 4898,
+          "end": 4905,
+          "closest_frame": 4899,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 174,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 4931,
+          "end": 4931,
+          "closest_frame": 4932,
+          "min_clearance": 0.0,
+          "min_ttc": 0.16721285615073733
+        },
+        {
+          "person_id": 2,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 5238,
+          "end": 5239,
+          "closest_frame": 5279,
+          "min_clearance": 0.11251467672823162,
+          "min_ttc": 1.6205314341834833
+        },
+        {
+          "person_id": 2,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 5241,
+          "end": 5249,
+          "closest_frame": 5279,
+          "min_clearance": 0.11251467672823162,
+          "min_ttc": 1.461608297409321
+        },
+        {
+          "person_id": 3,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 5321,
+          "end": 5321,
+          "closest_frame": 5379,
+          "min_clearance": 0.5891725948939543,
+          "min_ttc": 1.9989798846289615
+        },
+        {
+          "person_id": 3,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 5323,
+          "end": 5327,
+          "closest_frame": 5379,
+          "min_clearance": 0.5891725948939543,
+          "min_ttc": 1.8049253058428367
+        }
+      ]
+    },
+    "test": {
+      "stats": {
+        "frames": 3600,
+        "persons": 73,
+        "vehicles": 2,
+        "vehicle_moving_frac": 0.4033333333333333,
+        "vehicle_max_speed": 0.5008240291463333,
+        "pair_frames_within_d_alert": 26476,
+        "conflict_frames": 349,
+        "events": 26
+      },
+      "events": [
+        {
+          "person_id": 176,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 5773,
+          "end": 5800,
+          "closest_frame": 5860,
+          "min_clearance": 0.8336065353477444,
+          "min_ttc": 1.1909981395432556
+        },
+        {
+          "person_id": 194,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 5976,
+          "end": 5983,
+          "closest_frame": 6026,
+          "min_clearance": 0.0,
+          "min_ttc": 1.6129579301296817
+        },
+        {
+          "person_id": 194,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 6024,
+          "end": 6034,
+          "closest_frame": 6026,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 194,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 6036,
+          "end": 6055,
+          "closest_frame": 6037,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 12,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 6136,
+          "end": 6147,
+          "closest_frame": 6159,
+          "min_clearance": 1.064189215319066,
+          "min_ttc": 1.5146465897070645
+        },
+        {
+          "person_id": 237,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 6287,
+          "end": 6297,
+          "closest_frame": 6348,
+          "min_clearance": 0.660547220163709,
+          "min_ttc": 0.824187302018675
+        },
+        {
+          "person_id": 176,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 6329,
+          "end": 6339,
+          "closest_frame": 6366,
+          "min_clearance": 0.0,
+          "min_ttc": 0.7091679948419185
+        },
+        {
+          "person_id": 176,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 6355,
+          "end": 6372,
+          "closest_frame": 6366,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 239,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 6388,
+          "end": 6393,
+          "closest_frame": 6453,
+          "min_clearance": 1.8244075740533767,
+          "min_ttc": 1.6922524482552275
+        },
+        {
+          "person_id": 218,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 6410,
+          "end": 6420,
+          "closest_frame": 6454,
+          "min_clearance": 0.33245976022888885,
+          "min_ttc": 1.0634438208851564
+        },
+        {
+          "person_id": 176,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 6434,
+          "end": 6457,
+          "closest_frame": 6475,
+          "min_clearance": 0.34722413436063926,
+          "min_ttc": 0.887136653646208
+        },
+        {
+          "person_id": 189,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 6454,
+          "end": 6468,
+          "closest_frame": 6518,
+          "min_clearance": 0.0,
+          "min_ttc": 1.3023986760220532
+        },
+        {
+          "person_id": 189,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 6477,
+          "end": 6495,
+          "closest_frame": 6518,
+          "min_clearance": 0.0,
+          "min_ttc": 0.4728908644503761
+        },
+        {
+          "person_id": 181,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 6734,
+          "end": 6735,
+          "closest_frame": 6764,
+          "min_clearance": 0.0,
+          "min_ttc": 1.7069273631112964
+        },
+        {
+          "person_id": 181,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 6742,
+          "end": 6743,
+          "closest_frame": 6764,
+          "min_clearance": 0.0,
+          "min_ttc": 1.1656372431018571
+        },
+        {
+          "person_id": 181,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 6749,
+          "end": 6750,
+          "closest_frame": 6764,
+          "min_clearance": 0.0,
+          "min_ttc": 1.1328299297669135
+        },
+        {
+          "person_id": 13,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 6757,
+          "end": 6759,
+          "closest_frame": 6815,
+          "min_clearance": 0.06521612227051826,
+          "min_ttc": 1.6301359722225315
+        },
+        {
+          "person_id": 181,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 6757,
+          "end": 6769,
+          "closest_frame": 6764,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 13,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 6767,
+          "end": 6769,
+          "closest_frame": 6815,
+          "min_clearance": 0.06521612227051826,
+          "min_ttc": 1.3072437239783115
+        },
+        {
+          "person_id": 13,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 6795,
+          "end": 6801,
+          "closest_frame": 6815,
+          "min_clearance": 0.06521612227051826,
+          "min_ttc": 0.45337999636471005
+        },
+        {
+          "person_id": 13,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 6806,
+          "end": 6806,
+          "closest_frame": 6815,
+          "min_clearance": 0.06521612227051826,
+          "min_ttc": 0.19623143186476205
+        },
+        {
+          "person_id": 15,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 6934,
+          "end": 6935,
+          "closest_frame": 6995,
+          "min_clearance": 0.8483996028279055,
+          "min_ttc": 1.9436534942954724
+        },
+        {
+          "person_id": 15,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 6997,
+          "end": 7076,
+          "closest_frame": 7056,
+          "min_clearance": 0.0,
+          "min_ttc": 0.0
+        },
+        {
+          "person_id": 168,
+          "vehicle_id": 7,
+          "vehicle_class": "Transporter",
+          "start": 8155,
+          "end": 8158,
+          "closest_frame": 8194,
+          "min_clearance": 0.04930994830938958,
+          "min_ttc": 1.0256915081060236
+        },
+        {
+          "person_id": 8,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 8616,
+          "end": 8644,
+          "closest_frame": 8646,
+          "min_clearance": 0.019660469455129084,
+          "min_ttc": 0.1070079771557722
+        },
+        {
+          "person_id": 240,
+          "vehicle_id": 229,
+          "vehicle_class": "NovaCarter",
+          "start": 8713,
+          "end": 8719,
+          "closest_frame": 8717,
+          "min_clearance": 0.5772130768159505,
+          "min_ttc": 1.3402946854833835
+        }
+      ]
+    }
+  }
+}

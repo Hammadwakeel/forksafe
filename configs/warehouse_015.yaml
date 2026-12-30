@@ -1,0 +1,24 @@
+# NVIDIA PhysicalAI-SmartSpaces MTMC_Tracking_2025/val/Warehouse_015 (CC BY 4.0).
+# The dataset is never committed. Point `dataset.root` (or env FORKSAFE_DATASET) at the folder holding
+# calibration.json, ground_truth.json, map.png and videos/Camera*.mp4. Relative paths are repo-relative.
+dataset:
+  root: data/Warehouse_015
+  source: https://huggingface.co/datasets/nvidia/PhysicalAI-SmartSpaces
+  licence: CC-BY-4.0
+cache_dir: data/cache
+results_dir: results
+
+# Detector training data (design §2): fixed temporal split + camera hold-out.
+detector_data:
+  out_dir: data/det
+  step: {train: 10, val: 10, test: 10}  # every 10th frame (3 Hz) of the 30 FPS videos
+  min_box_height: 10   # px; smaller (or < min_box_width) boxes are dropped from training, ignored in eval
+  min_box_width: 4
+  jpeg_quality: 95
+
+safety:
+  d_alert: 3.0
+  v_min: 0.3
+  ttc_max: 2.0
+  vel_window_s: 0.5
+  vehicle_classes: [Forklift]
