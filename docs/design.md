@@ -30,10 +30,13 @@ location, 3D box size and yaw, global object id and visible 2D box per camera
   frames 5400–8999 (last 2 min) are the test segment, used once per reported configuration.
 - *Camera hold-out* (generalisation check): Camera_09–Camera_12 are never seen in training;
   detection is also reported on them separately.
-- *Cross-scene* (unseen scene): `MTMC_Tracking_2025/val/Warehouse_016` (same format, 12 cameras
-  Camera, Camera_01–Camera_11, CC BY 4.0) is a test-only scene. It is never used for training and never
-  used to choose any threshold, prior or parameter; every configuration fixed on Warehouse_015 is run on it
-  unchanged and reported as a separate "cross-scene" row for detection, geometry, tracking and safety.
+- *Cross-scene* (unseen scenes, test only): never used for training and never used to choose any
+  threshold, prior or parameter; every configuration fixed on Warehouse_015 is run on them unchanged.
+  - Primary: `MTMC_Tracking_2025/train/Warehouse_006` (10 cameras; Person, Forklift, NovaCarter,
+    Transporter; same format, CC BY 4.0). It comes from the dataset's train split, but ForkSafe never trains
+    on it. Detection, geometry, tracking and safety are reported on it as the "cross-scene" row.
+  - Secondary, person-only: `MTMC_Tracking_2025/val/Warehouse_016` (12 cameras; Person, Transporter,
+    FourierGR1T2 humanoid; no forklifts). Only a person detection / localisation / tracking check.
 
 ## 3. Pipeline
 
