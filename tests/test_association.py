@@ -96,3 +96,14 @@ def test_classes_never_mix():
     clusters = associate_frame(lift_frame(cams, dets, PRIORS))
     assert sorted(len(c.members) for c in clusters) == [1, 2]
     assert {c.cls for c in clusters} == {0, 1}
+
+
+def test_far_views_count_as_localised_only_when_rays_cross():
+    cams = cameras()[:2]  # rays to the origin cross at 90 deg
+    p = AssocParams(reliable_range={0: 1.0}, triangulation_min_angle=40.0)  # every view "far"
+    fr = lift_frame(cams, frame_dets(cams, np.array([[0.5, 0.5]])), PRIORS, params=p)
+    assert not fr.reliable.any()
+    (c,) = associate_frame(fr, p)
+    assert c.reliable and c.score == 1.0
+    (c1,) = associate_frame(lift_frame(cams[:1], frame_dets(cams[:1], np.array([[0.5, 0.5]])), PRIORS, params=p), p)
+    assert not c1.reliable
