@@ -56,7 +56,7 @@
           "num_pr_ids": 18.0
         }
       },
-      "seconds": 103.65653324127197
+      "seconds": 100.78884935379028
     },
     {
       "overrides": {
@@ -114,7 +114,7 @@
           "num_pr_ids": 19.0
         }
       },
-      "seconds": 94.92262077331543
+      "seconds": 106.11071729660034
     },
     {
       "overrides": {
@@ -172,7 +172,7 @@
           "num_pr_ids": 15.0
         }
       },
-      "seconds": 100.38332676887512
+      "seconds": 105.70601892471313
     },
     {
       "overrides": {
@@ -230,7 +230,244 @@
           "num_pr_ids": 16.0
         }
       },
-      "seconds": 100.55665230751038
+      "seconds": 111.71312737464905
+    },
+    {
+      "overrides": {
+        "assoc.extra_sigma": 0.25,
+        "assoc.gate_chi2": 13.8,
+        "assoc.max_dist[0]": 2.5,
+        "assoc.min_height_ratio": 0.9,
+        "tracker.n_init": 8,
+        "assoc.min_box_h": 30.0,
+        "assoc.max_dist[1]": 5.0,
+        "tracker.max_age_s": 4.0,
+        "tracker.max_dist[1]": 1.5,
+        "assoc.reliable_range[1]": 20.0,
+        "assoc.unreliable_ray_sigma": 5.0,
+        "assoc.triangulation_min_angle": 20.0
+      },
+      "HOTA": 0.38000191497798663,
+      "metrics": {
+        "all": {
+          "HOTA": 0.4525070818913606,
+          "DetA": 0.46924734671790036,
+          "AssA": 0.4376735385590631,
+          "LocA": 0.8806397146182154,
+          "IDF1": 0.5095407342692055,
+          "MOTA": 0.5215795098073012,
+          "IDSW": 273.0,
+          "CLR_FP": 6087.0,
+          "CLR_FN": 21397.0,
+          "num_gt_ids": 69.0,
+          "num_pr_ids": 340.0
+        },
+        "Person": {
+          "HOTA": 0.4758494413873323,
+          "DetA": 0.5176543590485531,
+          "AssA": 0.43841381016123526,
+          "LocA": 0.8880498582884799,
+          "IDF1": 0.5319519553708658,
+          "MOTA": 0.5723149293375778,
+          "IDSW": 236.0,
+          "CLR_FP": 5027.0,
+          "CLR_FN": 15830.0,
+          "num_gt_ids": 60.0,
+          "num_pr_ids": 300.0
+        },
+        "Forklift": {
+          "HOTA": 0.28415438856864095,
+          "DetA": 0.2082105797010051,
+          "AssA": 0.39156239387849956,
+          "LocA": 0.7876744541889831,
+          "IDF1": 0.35652781010006984,
+          "MOTA": 0.23393493505000576,
+          "IDSW": 35.0,
+          "CLR_FP": 1061.0,
+          "CLR_FN": 5568.0,
+          "num_gt_ids": 9.0,
+          "num_pr_ids": 40.0
+        }
+      },
+      "seconds": 110.52135872840881
+    },
+    {
+      "overrides": {
+        "assoc.extra_sigma": 0.25,
+        "assoc.gate_chi2": 13.8,
+        "assoc.max_dist[0]": 2.5,
+        "assoc.min_height_ratio": 0.9,
+        "tracker.n_init": 8,
+        "assoc.min_box_h": 30.0,
+        "assoc.max_dist[1]": 5.0,
+        "tracker.max_age_s": 4.0,
+        "tracker.max_dist[1]": 1.5,
+        "assoc.reliable_range[1]": 20.0,
+        "assoc.unreliable_ray_sigma": 5.0,
+        "assoc.triangulation_min_angle": 40.0
+      },
+      "HOTA": 0.38058114909419954,
+      "metrics": {
+        "all": {
+          "HOTA": 0.45484907465023755,
+          "DetA": 0.46604382633635516,
+          "AssA": 0.44510951207576843,
+          "LocA": 0.8821765386851603,
+          "IDF1": 0.514375714772978,
+          "MOTA": 0.514185252852563,
+          "IDSW": 242.0,
+          "CLR_FP": 5795.0,
+          "CLR_FN": 22149.0,
+          "num_gt_ids": 69.0,
+          "num_pr_ids": 319.0
+        },
+        "Person": {
+          "HOTA": 0.4776696721499737,
+          "DetA": 0.514620652229357,
+          "AssA": 0.44434122922947045,
+          "LocA": 0.8882046886563518,
+          "IDF1": 0.5383401920438957,
+          "MOTA": 0.568847705752347,
+          "IDSW": 224.0,
+          "CLR_FP": 4941.0,
+          "CLR_FN": 16099.0,
+          "num_gt_ids": 60.0,
+          "num_pr_ids": 290.0
+        },
+        "Forklift": {
+          "HOTA": 0.2834926260384254,
+          "DetA": 0.19313339337947066,
+          "AssA": 0.4193886779074282,
+          "LocA": 0.7969010948964673,
+          "IDF1": 0.3422389772168497,
+          "MOTA": 0.2041613978618232,
+          "IDSW": 17.0,
+          "CLR_FP": 855.0,
+          "CLR_FN": 6051.0,
+          "num_gt_ids": 9.0,
+          "num_pr_ids": 29.0
+        }
+      },
+      "seconds": 109.32783031463623
+    },
+    {
+      "overrides": {
+        "assoc.extra_sigma": 0.25,
+        "assoc.gate_chi2": 13.8,
+        "assoc.max_dist[0]": 2.5,
+        "assoc.min_height_ratio": 0.9,
+        "tracker.n_init": 8,
+        "assoc.min_box_h": 30.0,
+        "assoc.max_dist[1]": 5.0,
+        "tracker.max_age_s": 4.0,
+        "tracker.max_dist[1]": 1.5,
+        "assoc.reliable_range[1]": 20.0,
+        "assoc.unreliable_ray_sigma": 5.0,
+        "assoc.triangulation_min_angle": 20.0,
+        "assoc.reliable_range[0]": 40.0
+      },
+      "HOTA": 0.36956818329779373,
+      "metrics": {
+        "all": {
+          "HOTA": 0.43290098501450625,
+          "DetA": 0.4470160551355797,
+          "AssA": 0.42011834596118947,
+          "LocA": 0.8865709017173371,
+          "IDF1": 0.5029983413430869,
+          "MOTA": 0.5058947223275535,
+          "IDSW": 207.0,
+          "CLR_FP": 3238.0,
+          "CLR_FN": 25222.0,
+          "num_gt_ids": 69.0,
+          "num_pr_ids": 233.0
+        },
+        "Person": {
+          "HOTA": 0.45498197802694645,
+          "DetA": 0.4942640652350825,
+          "AssA": 0.41942156611912007,
+          "LocA": 0.8954285595213134,
+          "IDF1": 0.526262613816981,
+          "MOTA": 0.5539041748616153,
+          "IDSW": 170.0,
+          "CLR_FP": 2177.0,
+          "CLR_FN": 19654.0,
+          "num_gt_ids": 60.0,
+          "num_pr_ids": 193.0
+        },
+        "Forklift": {
+          "HOTA": 0.28415438856864095,
+          "DetA": 0.2082105797010051,
+          "AssA": 0.39156239387849956,
+          "LocA": 0.7876744541889831,
+          "IDF1": 0.35652781010006984,
+          "MOTA": 0.23393493505000576,
+          "IDSW": 35.0,
+          "CLR_FP": 1061.0,
+          "CLR_FN": 5568.0,
+          "num_gt_ids": 9.0,
+          "num_pr_ids": 40.0
+        }
+      },
+      "seconds": 104.39924192428589
+    },
+    {
+      "overrides": {
+        "assoc.extra_sigma": 0.25,
+        "assoc.gate_chi2": 13.8,
+        "assoc.max_dist[0]": 2.5,
+        "assoc.min_height_ratio": 0.9,
+        "tracker.n_init": 8,
+        "assoc.min_box_h": 30.0,
+        "assoc.max_dist[1]": 5.0,
+        "tracker.max_age_s": 4.0,
+        "tracker.max_dist[1]": 1.5,
+        "assoc.reliable_range[1]": 15.0,
+        "assoc.unreliable_ray_sigma": 10.0,
+        "assoc.triangulation_min_angle": 20.0
+      },
+      "HOTA": 0.3788495463725163,
+      "metrics": {
+        "all": {
+          "HOTA": 0.4524911411589823,
+          "DetA": 0.4706623238626783,
+          "AssA": 0.4363642486908539,
+          "LocA": 0.8808851543200517,
+          "IDF1": 0.5061528949520333,
+          "MOTA": 0.5234237650384364,
+          "IDSW": 284.0,
+          "CLR_FP": 5804.0,
+          "CLR_FN": 21562.0,
+          "num_gt_ids": 69.0,
+          "num_pr_ids": 341.0
+        },
+        "Person": {
+          "HOTA": 0.47512637528232454,
+          "DetA": 0.5174885630473174,
+          "AssA": 0.437245336829466,
+          "LocA": 0.8881622900175945,
+          "IDF1": 0.5308259721336854,
+          "MOTA": 0.5728421095318235,
+          "IDSW": 245.0,
+          "CLR_FP": 5016.0,
+          "CLR_FN": 15806.0,
+          "num_gt_ids": 60.0,
+          "num_pr_ids": 302.0
+        },
+        "Forklift": {
+          "HOTA": 0.282572717462708,
+          "DetA": 0.20860623205851833,
+          "AssA": 0.38656057839119734,
+          "LocA": 0.7861228739022131,
+          "IDF1": 0.33145615446500404,
+          "MOTA": 0.24324635015519025,
+          "IDSW": 37.0,
+          "CLR_FP": 789.0,
+          "CLR_FN": 5757.0,
+          "num_gt_ids": 9.0,
+          "num_pr_ids": 39.0
+        }
+      },
+      "seconds": 106.93146967887878
     }
   ],
   "best": {
@@ -244,6 +481,7 @@
     "tracker.max_age_s": 4.0,
     "tracker.max_dist[1]": 1.5,
     "assoc.reliable_range[1]": 20.0,
-    "assoc.unreliable_ray_sigma": 5.0
+    "assoc.unreliable_ray_sigma": 5.0,
+    "assoc.triangulation_min_angle": 40.0
   }
 }

@@ -7,7 +7,7 @@
   "input": "GT 2D boxes as detections (upper bound), tracking params tuned on this val segment",
   "kn_from_2026_Warehouse_020": {
     "k": 2,
-    "n": 6
+    "n": 9
   },
   "cameras": 13,
   "rules": {
@@ -89,14 +89,14 @@
         "conflict_steps": 193
       },
       "gt_events": 32,
-      "alerts": 19,
+      "alerts": 18,
       "detected": 26,
-      "true_alerts": 14,
+      "true_alerts": 13,
       "false_alarms": 5,
       "recall": 0.8125,
-      "precision": 0.7368421052631579,
-      "f1": 0.7728237791932058,
-      "lead_s_median": 1.7833333333333332,
+      "precision": 0.7222222222222222,
+      "f1": 0.7647058823529411,
+      "lead_s_median": 1.9333333333333331,
       "lead_s_p10": 0.6666666666666666,
       "detected_before_closest_frac": 1.0,
       "false_alarms_per_camera_hour": 46.15384615384615,
@@ -228,8 +228,8 @@
           "min_clearance": 0.0,
           "min_ttc": 0.0,
           "detected": true,
-          "first_alert_frame": 4746,
-          "lead_s": 0.7333333333333333
+          "first_alert_frame": 4686,
+          "lead_s": 2.7333333333333334
         },
         {
           "person_id": 174,

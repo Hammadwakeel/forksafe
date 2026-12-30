@@ -198,13 +198,15 @@ These are validation numbers on the tuning data (selection effects included); de
 the test segment.
 
 2026_Warehouse_020 (development scene; Person + Forklift; 16 cameras, whole recording at 10 FPS; parameters
-from Warehouse_015 plus range filters chosen on this scene, `results/tracking_tuning_gtbox_dev2026_radius0.json`,
-`scripts/tracking/dev2026_candidates.py`): HOTA 0.346 (Person 0.351, Forklift 0.309; Forklift DetA 0.196).
+from Warehouse_015 plus range filters and a triangulation rule chosen on the first third of this scene,
+`results/tracking_tuning_gtbox_dev2026_radius0.json`, `results/tracking_dev2026_candidates.json`): HOTA 0.344
+(Person 0.350, Forklift 0.305; Forklift DetA 0.238).
 The 2026 cameras are low (2.0-5.8 m) and nearly horizontal: on this scene 58 % of person views and 77 % of
 forklift views lift to more than 40 m from the camera, where the single-view floor error has a median of
 6.3 m (persons) and 16.2 m (forklifts), against 0.16-0.36 m for persons within 40 m
 (`scripts/tracking/range_analysis_2026.py`, every 30th frame, class priors re-fitted on the scene). Far views are therefore
-kept only as bearing-dominant evidence, and objects seen only from far are often not localised within 1 m.
+kept only as bearing-dominant evidence (a cluster of far views counts as localised only when two of its
+camera rays cross at >= 40 deg), and objects seen only from far are often not localised within 1 m.
 
 ## Safety events: system alerts vs GT events (2026_Warehouse_020, development scene)
 
@@ -213,18 +215,18 @@ result). (k, n) chosen on this scene by maximum F1 (`scripts/tracking/safety_dev
 
 | tracks from | GT events | alerts | recall | precision | F1 | lead time p50 / p10 | detected before closest approach | false alarms / camera-hour |
 |---|---|---|---|---|---|---|---|---|
-| GT 2D boxes -> pipeline (k=2, n=6) | 76 | 17 | 0.158 | 0.824 | 0.265 | 0.95 s / 0.58 s | 11 of 12 | 2.25 |
+| GT 2D boxes -> pipeline (k=2, n=9) | 76 | 29 | 0.250 | 0.621 | 0.356 | 1.17 s / 0.67 s | 18 of 19 | 8.25 |
 | GT trajectories at 10 FPS, oracle (k=2, n=7) | 76 | 48 | 0.974 | 1.000 | 0.987 | 1.80 s / 0.84 s | 71 of 74 | 0.00 |
 
 The rule itself loses little at 10 FPS with a class footprint and velocity heading (oracle row). The pipeline
-loses the events because the forklift is not localised: only 20 of the 76 events have the forklift tracked
-within 1 m at any step of the event (17 with both objects). 2026_Warehouse_006 (test scene) has not been used.
+loses the events because the forklift is not localised: only 29 of the 76 events have the forklift tracked
+within 1 m at any step of the event (24 with both objects). 2026_Warehouse_006 (test scene) has not been used.
 Raw: `results/safety_dev_020_gtbox.json`, `results/safety_dev_020_oracle.json`.
 
-Warehouse_015 val (30 s, 13 cameras, GT-box tracks, k = 2, n = 6 from 2026_Warehouse_020, no tuning;
+Warehouse_015 val (30 s, 13 cameras, GT-box tracks, k = 2, n = 9 from 2026_Warehouse_020, no tuning;
 `scripts/tracking/safety_w015_val.py`): the Forklift rule raises 0 alerts next to the parked forklifts (0 GT
 events). The moving-robot rule (Transporter + NovaCarter as vehicles, a separate result): 32 GT events,
-19 alerts, recall 0.812, precision 0.737, median lead time 1.78 s, 5 false alarms (46.2 per camera-hour over
+18 alerts, recall 0.812, precision 0.722, median lead time 1.93 s, 5 false alarms (46.2 per camera-hour over
 0.11 camera-hours).
 
 ## Definitions fixed before measurement

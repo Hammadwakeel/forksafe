@@ -3,7 +3,8 @@
 
 After the coordinate descent (results/tracking_tuning_gtbox_dev2026_radius0.json, run with the forklift footprint
 radius fitted as 0 on all views) the radius was re-fitted on views within 20 m (0.73 m) and four structural
-variants were compared: dropping far forklift views vs keeping far views as unreliable (bearing-dominant) views.
+variants were compared: dropping far forklift views vs keeping far views as unreliable (bearing-dominant) views,
+then triangulation-angle variants. Selection: maximum objective.
 Objective as in tune_bev.py --scene dev2026. Output: results/tracking_dev2026_candidates.json.
 """
 
@@ -25,7 +26,20 @@ if __name__ == "__main__":
         {**base, "assoc.reliable_range[0]": 40.0, "assoc.reliable_range[1]": 20.0},
         {**base, "assoc.reliable_range[1]": 20.0, "assoc.unreliable_ray_sigma": 5.0},
     ]
-    with ProcessPoolExecutor(max_workers=1, initializer=tb._init, initargs=(3, "dev2026")) as pool:
+    # second batch: clusters of unreliable (far) views count as reliable when their rays cross at >= the angle
+    d = cands[3]
+    cands += [
+        {**d, "assoc.triangulation_min_angle": 20.0},
+        {**d, "assoc.triangulation_min_angle": 40.0},
+        {**d, "assoc.triangulation_min_angle": 20.0, "assoc.reliable_range[0]": 40.0},
+        {
+            **d,
+            "assoc.triangulation_min_angle": 20.0,
+            "assoc.reliable_range[1]": 15.0,
+            "assoc.unreliable_ray_sigma": 10.0,
+        },
+    ]
+    with ProcessPoolExecutor(max_workers=2, initializer=tb._init, initargs=(3, "dev2026")) as pool:
         res = list(pool.map(tb.evaluate, cands))
     for r in res:
         m = r["metrics"]

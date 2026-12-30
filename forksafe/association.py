@@ -58,6 +58,9 @@ class AssocParams:
     # Views lifted farther than reliable_range[class] (m) are kept but treated like occluded-foot views
     # (along-ray covariance inflation, low cluster score when no member is reliable). Empty = off.
     reliable_range: Mapping[int, float] = field(default_factory=dict)
+    # A cluster of unreliable views only counts as reliable when >= 2 of its camera rays cross at an angle of at
+    # least this many degrees (range from triangulation instead of the foot point). 0 = off.
+    triangulation_min_angle: float = 0.0
 
 
 @dataclass
@@ -95,6 +98,7 @@ class LiftedFrame:
     cls: np.ndarray  # (M,)
     score: np.ndarray  # (M,)
     reliable: np.ndarray  # (M,) bool, foot point judged visible
+    cam_xy: np.ndarray = None  # (M, 2) floor point below each view's camera
 
 
 def foot_height_ratio(cam: Camera, xyxy: np.ndarray, foot_xy: np.ndarray, height: np.ndarray) -> np.ndarray:
@@ -117,7 +121,7 @@ def lift_frame(
     and get ``unreliable_ray_sigma`` added along the camera ray to their covariance.
     """
     pri = priors or DEFAULT_PRIORS
-    parts: Dict[str, list] = {k: [] for k in ("cam", "det", "xy", "cov", "cls", "score", "reliable")}
+    parts: Dict[str, list] = {k: [] for k in ("cam", "det", "xy", "cov", "cls", "score", "reliable", "cam_xy")}
     kw = {} if px_sigma_frac is None else {"px_sigma_frac": px_sigma_frac}
     for ci, (cam, d) in enumerate(zip(cams, dets)):
         if d is None or len(d.xyxy) == 0:
@@ -154,9 +158,12 @@ def lift_frame(
         parts["cls"].append(cls[idx])
         parts["score"].append(np.asarray(d.score, dtype=np.float64)[idx])
         parts["reliable"].append(rel[idx])
+        parts["cam_xy"].append(np.repeat(cam.ground_xy()[None], len(idx), axis=0))
     if not parts["cam"]:
         z = np.zeros(0, int)
-        return LiftedFrame(z, z, np.zeros((0, 2)), np.zeros((0, 2, 2)), z, np.zeros(0), np.zeros(0, bool))
+        return LiftedFrame(
+            z, z, np.zeros((0, 2)), np.zeros((0, 2, 2)), z, np.zeros(0), np.zeros(0, bool), np.zeros((0, 2))
+        )
     return LiftedFrame(**{k: np.concatenate(v) for k, v in parts.items()})
 
 
@@ -187,6 +194,11 @@ def _make_cluster(fr: LiftedFrame, idx: Sequence[int], fp: FusionParams, params:
     xy, cov = fuse_views(fr.xy[idx], fr.cov[idx], model_sigma=fp.model_sigma, huber_k=fp.huber_k)
     s = fr.score[idx]
     reliable = bool(fr.reliable[idx].any())
+    if not reliable and params.triangulation_min_angle > 0 and len(idx) >= 2 and fr.cam_xy is not None:
+        u = fr.xy[idx] - fr.cam_xy[idx]
+        u /= np.maximum(np.linalg.norm(u, axis=1, keepdims=True), 1e-9)
+        cross = np.abs(u[:, None, 0] * u[None, :, 1] - u[:, None, 1] * u[None, :, 0])  # |sin| of ray angles
+        reliable = bool(cross.max() >= np.sin(np.radians(params.triangulation_min_angle)))
     score = float(1.0 - np.prod(1.0 - np.clip(s, 0.0, 1.0)))
     return Cluster(
         xy=xy,
