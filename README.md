@@ -246,6 +246,9 @@ forksafe gt-index                       # stream ground_truth.json (305 MB) once
 forksafe geometry --split val           # projection / lifting / multi-view errors -> results/
 forksafe gt-events                      # design §3.5 GT conflict events -> results/
 forksafe prep-det --workers 2           # COCO detector data + frames -> data/det/
+python scripts/tracking/tune_bev.py     # BEV association + tracker tuning on W015 val (GT boxes), 2 processes
+python scripts/tracking/ablate_w015_val.py
+python scripts/tracking/safety_dev.py --base results/tracking_dev2026_candidates.json   # 2026 dev scene only
 pytest -q && ruff check . && ruff format --check .
 ```
 
