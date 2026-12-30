@@ -21,7 +21,7 @@ events** in every split, while persons are within 3 m of a parked forklift in 49
 person–forklift pair-frames (train / val / test). The same holds for the cross-scene test
 scene Warehouse_006 (all forklifts parked). **No forklift-conflict precision/recall is reported**, and the
 thresholds are not loosened to create events. These scenes measure false alarms of proximity rules near
-parked forklifts; a data source with moving forklifts is needed for event recall (open item).
+parked forklifts; event recall is measured on the 2026 scenes below, which have moving forklifts.
 Moving-robot events (same rule, vehicle = Transporter or NovaCarter, ≤ 0.5 m/s) are kept as a separate,
 clearly labelled result: 65 / 32 / 26 events in train / val / test (`results/gt_events_transporter-novacarter.json`).
 
@@ -148,7 +148,14 @@ D-FINE-S @ 640, epoch 10 of 36 (PyTorch FP32 validation, faster-coco-eval; per c
 | mean | 0.632 | 0.788 | 0.688 |
 
 Val AP (4-class mean) by epoch: 0.312, 0.432, 0.464, 0.521, 0.579, 0.598, 0.612, 0.620, 0.626, 0.628, 0.632
-(epochs 0–10). D-FINE-N @ 640 is training with the same recipe on a second node. These are interim numbers.
+(epochs 0–10).
+
+**Read the forklift score with care:** train and val share the scene, the cameras, the people and the same two
+*parked* forklifts, so a forklift AP50 of 0.99 mostly shows that the model recognises two objects it has already
+seen in the same place. It is not evidence for unseen or moving forklifts; the held-out cameras and the other
+warehouses test that, and those evaluations have not been run yet.
+
+D-FINE-N @ 640 is training with the same recipe on a second node. These are interim numbers.
 
 ## Definitions fixed before measurement
 
