@@ -174,6 +174,25 @@ the choice. Small objects stay weak (val APs ≤ 0.25). Summary and rule: `resul
 *parked* forklifts, so a val forklift AP of 0.93 mostly shows that the model recognises two objects it has already
 seen in the same place. On the held-out cameras it drops to 0.67; the other warehouse tests unseen scenes.
 
+### Cross-scene test: 2025 Warehouse_006 (run once, after the choice was committed)
+
+The chosen engine (D-FINE-S @ 640, TRT FP16, batch 4) on an unseen warehouse: every 30th frame of the whole
+recording, all 10 cameras, 3000 images; protocol fixed in `scripts/detector/prep_crossscene.py` before the run.
+Evaluated once; nothing was tuned on it.
+
+| class | AP | AP50 | AP75 | GT boxes |
+|---|---|---|---|---|
+| Person | 0.607 | 0.779 | 0.650 | 64,476 |
+| Forklift | 0.298 | 0.355 | 0.347 | 1,500 |
+| Transporter | 0.428 | 0.588 | 0.477 | 525 |
+| NovaCarter | 0.537 | 0.678 | 0.599 | 1,395 |
+| mean | 0.467 | 0.600 | 0.518 | |
+
+Person transfers reasonably (val 0.802, held-out cameras 0.733, new scene 0.607). Forklift collapses from 0.934 on
+val to 0.298: the training scene shows two parked forklifts, which is not enough to learn the class. This is the
+main detector risk for the safety system; the 5-class retrain on more scenes is meant to address it.
+Raw: `results/raw/detector/finetune/dfine_s_ft_640_crossscene_w006.json`.
+
 ## BEV association and tracking (phase 2; GT 2D boxes as input = upper bound, not a system result)
 
 `forksafe/association.py`: every camera's boxes are lifted to the floor with a covariance; per class, the
