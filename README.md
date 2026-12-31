@@ -128,34 +128,51 @@ Small persons (area < 32²) are essentially missed zero-shot (APs ≤ 0.025). A 
 but N loses localisation quality (AP) at 800 and both N sizes lose at 960 (large persons fall outside the COCO
 training scale). Raw: `results/zeroshot_person_val.json`, `results/raw/detector/zeroshot/`.
 
-### Fine-tuning (4 classes, running)
+### Fine-tuning (4 classes)
 
 D-FINE initialised from COCO (Person head rows copied from COCO "person", other classes fresh), trained on the
 train segment of cameras 01–08 (`scripts/detector/train_dfine.sh`; batch 4, 36 epochs, LR scaled linearly from the
 D-FINE COCO recipe, input 640), on the Orin Nano itself inside a 3.5 GB cgroup plus a host-memory watchdog.
+Training time: S 10:03 h, N 9:54 h; both finished all 36 epochs.
 Validation = val segment, training cameras (810 images). The model and the deployment input size are chosen on
 val only: each fine-tuned model is exported at 640/800/960 and the best val AP within the latency budget is taken.
+Budget: the design target is 13 cameras at 10 FPS on ≤ 2 nodes, i.e. ≥ 65 images/s per node.
 
-D-FINE-S @ 640, epoch 10 of 36 (PyTorch FP32 validation, faster-coco-eval; per class from the eval dump with
-`scripts/detector/per_class_from_eval.py`):
+TensorRT FP16 engines of the best checkpoint (`scripts/detector/finetuned_pipeline.sh`, pycocotools, per class;
+images/s = `trtexec` throughput at batch 4 x 4; held-out = val segment of Camera_09–12, 360 images).
+Mean of 4 classes, AP / AP50:
 
-| class | AP | AP50 | AP75 |
+| model @ input | images/s | val AP / AP50 | held-out cams AP / AP50 |
 |---|---|---|---|
-| Person | 0.781 | 0.952 | 0.836 |
-| Forklift | 0.911 | 0.990 | 0.989 |
-| Transporter | 0.550 | 0.798 | 0.586 |
-| NovaCarter | 0.285 | 0.411 | 0.342 |
-| mean | 0.632 | 0.788 | 0.688 |
+| D-FINE-N @ 640 | 156.5 | 0.569 / 0.761 | 0.534 / 0.772 |
+| D-FINE-N @ 800 | 109.8 | 0.564 / 0.744 | 0.567 / 0.826 |
+| D-FINE-N @ 960 | 77.5 | 0.509 / 0.719 | 0.497 / 0.755 |
+| **D-FINE-S @ 640** | 70.1 | **0.695** / 0.844 | 0.616 / 0.825 |
+| D-FINE-S @ 800 | 50.6 | 0.693 / 0.831 | 0.657 / 0.867 |
+| D-FINE-S @ 960 | 36.5 | 0.664 / 0.823 | 0.650 / 0.870 |
 
-Val AP (4-class mean) by epoch: 0.312, 0.432, 0.464, 0.521, 0.579, 0.598, 0.612, 0.620, 0.626, 0.628, 0.632
-(epochs 0–10).
+Per class AP (val | held-out cams):
+
+| model @ input | Person | Forklift | Transporter | NovaCarter |
+|---|---|---|---|---|
+| D-FINE-N @ 640 | 0.701 \| 0.597 | 0.891 \| 0.661 | 0.438 \| 0.528 | 0.245 \| 0.348 |
+| D-FINE-N @ 800 | 0.710 \| 0.621 | 0.882 \| 0.634 | 0.483 \| 0.592 | 0.180 \| 0.419 |
+| D-FINE-N @ 960 | 0.580 \| 0.517 | 0.847 \| 0.531 | 0.423 \| 0.578 | 0.186 \| 0.362 |
+| D-FINE-S @ 640 | 0.802 \| 0.733 | 0.934 \| 0.672 | 0.660 \| 0.645 | 0.384 \| 0.413 |
+| D-FINE-S @ 800 | 0.812 \| 0.755 | 0.939 \| 0.696 | 0.678 \| 0.692 | 0.342 \| 0.485 |
+| D-FINE-S @ 960 | 0.782 \| 0.726 | 0.910 \| 0.683 | 0.639 \| 0.716 | 0.324 \| 0.473 |
+
+GT instances val / held-out: Person 18,512 / 11,903, Forklift 720 / 360, Transporter 283 / 160, NovaCarter 69 / 142.
+
+**Choice (val only): D-FINE-S @ 640.** It has the best val AP of all six engines and meets the two-node budget,
+with almost no headroom (70.1 vs 65 images/s; a 7-camera node needs 70). On a single node only N @ 640 reaches
+130 images/s. The held-out cameras would favour 800 for both models (S @ 800: 0.657); that split was not used for
+the choice. Small objects stay weak (val APs ≤ 0.25). Summary and rule: `results/detector_finetune_trt.json`
+(`scripts/detector/summarise_finetune.py`); raw evals and build logs: `results/raw/detector/finetune/`.
 
 **Read the forklift score with care:** train and val share the scene, the cameras, the people and the same two
-*parked* forklifts, so a forklift AP50 of 0.99 mostly shows that the model recognises two objects it has already
-seen in the same place. It is not evidence for unseen or moving forklifts; the held-out cameras and the other
-warehouses test that, and those evaluations have not been run yet.
-
-D-FINE-N @ 640 is training with the same recipe on a second node. These are interim numbers.
+*parked* forklifts, so a val forklift AP of 0.93 mostly shows that the model recognises two objects it has already
+seen in the same place. On the held-out cameras it drops to 0.67; the other warehouse tests unseen scenes.
 
 ## BEV association and tracking (phase 2; GT 2D boxes as input = upper bound, not a system result)
 
